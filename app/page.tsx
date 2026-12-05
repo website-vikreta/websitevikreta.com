@@ -31,7 +31,7 @@ const jsonLd = {
     contactType: 'customer support',
     url: `${SITE_URL}/contact`,
     email: 'contact@websitevikreta.com',
-    telephone: '+918485885141',
+    telephone: '+919970445198',
     availableLanguage: ['English', 'Hindi', 'Marathi'],
   },
   sameAs: [

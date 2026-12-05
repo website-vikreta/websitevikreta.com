@@ -20,7 +20,7 @@ const SOCIAL = [
    },
    {
       label: 'WhatsApp',
-      href: 'https://wa.me/918485885141',
+      href: 'https://wa.me/919970445198',
       Icon: Whatsapp,
    },
 ]
