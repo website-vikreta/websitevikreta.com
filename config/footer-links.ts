@@ -38,7 +38,7 @@ export const FOOTER_LINKS = {
     },
     {
       label: 'WhatsApp',
-      href: 'https://wa.me/919970445198',
+      href: 'https://wa.me/918485885141',
       icon: 'Whatsapp'
     },
   ],
@@ -47,6 +47,6 @@ export const FOOTER_LINKS = {
 export const FOOTER_CONFIG = {
   brandName: 'Website Vikreta',
   email: 'contact@websitevikreta.com',
-  phone: '+91 99704 45198',
+  phone: '+91 84858 85141',
   tagline: 'Designed & Developed with AI-first precision',
 }

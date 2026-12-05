@@ -38,9 +38,9 @@ export const IMG = {
 
 export const CONTACT = {
   email: 'contact@websitevikreta.com',
-  phone: '+91 99704 45198',
+  phone: '+91 84858 85141',
   city: 'Pune, India',
-  whatsapp: 'https://wa.me/919970445198',
+  whatsapp: 'https://wa.me/918485885141',
   linkedin: 'https://linkedin.com/company/websitevikreta',
 }
 

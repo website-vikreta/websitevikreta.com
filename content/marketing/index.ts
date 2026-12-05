@@ -3,6 +3,6 @@ export { PILLAR, SERVICES, getService, getSubService, serviceParams, subParams }
 
 export const BASE = '/services/digital-marketing'
 export const SITE = 'https://www.websitevikreta.com'
-export const WA_NUMBER = '919970445198'
+export const WA_NUMBER = '918485885141'
 
 export const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
