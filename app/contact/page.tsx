@@ -67,7 +67,7 @@ const jsonLd = {
       '@type': 'ContactPoint',
       contactType: 'sales',
       email: 'contact@websitevikreta.com',
-      telephone: '+919970445198',
+      telephone: '+918485885141',
       areaServed: 'Worldwide',
       availableLanguage: ['English', 'Hindi', 'Marathi'],
     },

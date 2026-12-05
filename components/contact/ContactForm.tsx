@@ -9,9 +9,9 @@ import Turnstile, { type TurnstileHandle } from '@/components/wv/Turnstile'
 
 
 const CHANNELS = [
-  { href: 'https://wa.me/919970445198', label: 'Chat with us', icon: Whatsapp, ariaLabel: 'Chat with Website Vikreta on WhatsApp' },
+  { href: 'https://wa.me/918485885141', label: 'Chat with us', icon: Whatsapp, ariaLabel: 'Chat with Website Vikreta on WhatsApp' },
   { href: 'mailto:contact@websitevikreta.com', label: 'Email us', icon: Envelope, ariaLabel: 'Email Website Vikreta' },
-  { href: 'tel:919970445198', label: 'Call us', icon: Telephone, ariaLabel: 'Call Website Vikreta' },
+  { href: 'tel:+918485885141', label: 'Call us', icon: Telephone, ariaLabel: 'Call Website Vikreta' },
   { href: 'https://www.linkedin.com/company/websitevikreta/', label: 'Connect with us', icon: Linkedin, ariaLabel: 'Connect with Website Vikreta on LinkedIn' },
   { href: 'https://instagram.com/websitevikreta', label: 'Follow us', icon: Instagram, ariaLabel: 'Follow Website Vikreta on Instagram' },
 ] as const

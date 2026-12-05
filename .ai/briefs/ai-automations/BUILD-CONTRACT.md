@@ -147,7 +147,7 @@ All client components that animate are `'use client'`; pages stay server compone
 | `Faq` | `faqs` | `.wv-acc` accordion, renders all answers in HTML (no JS-only content) |
 | `LeadForm` | `interest: string`, `source: string`, `id?='lead'` | fields: name, work email, phone/WhatsApp (optional), "What should we automate?" (prefilled `interest`). EmailJS: mirror the env vars + `emailjs.send` params in `components/ContactPageContent.tsx:~230`, put service/product/source into the message. Success + error states. Fires `lead_form_submit` via `lib/analytics.ts` if it exposes a helper |
 | `CtaBlock` | `title: string[]`, `interest`, `source`, `waText` | closing `.wv-cta` with `LeadForm` + WhatsApp button |
-| `WaButton` | `text`, `variant?` | `wa.me/919970445198?text=…` (number from `CONTACT.whatsapp` in `components/wv/data.ts`) |
+| `WaButton` | `text`, `variant?` | `wa.me/918485885141?text=…` (number from `CONTACT.whatsapp` in `components/wv/data.ts`) |
 | `StickyCta` | — | mobile only (<720px): WhatsApp (primary yellow) + "Get plan" (#lead) |
 | `DemoSlot` | `demo: Demo` | switch on `demo.kind` → sims from `./sims` |
 | `JsonLd` | `data: object` | `<script type="application/ld+json">` |

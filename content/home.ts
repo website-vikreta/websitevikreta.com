@@ -221,8 +221,8 @@ export const BLOG_CTA: HomeLink = { label: 'All posts', href: '/blog' }
 export const CONTACT_HEADING: HeadingPart[] = ["TELL US WHAT'S ", { hl: 'SLOWING YOU DOWN' }]
 export const CONTACT_DETAILS: HomeLink[] = [
   { label: 'contact@websitevikreta.com', href: 'mailto:contact@websitevikreta.com' },
-  { label: '+91 99704 45198', href: 'tel:+919970445198' },
-  { label: 'WhatsApp us', href: 'https://wa.me/919970445198', external: true },
+  { label: '+91 84858 85141', href: 'tel:+918485885141' },
+  { label: 'WhatsApp us', href: 'https://wa.me/918485885141', external: true },
 ]
 export const CONTACT_LOCATION = 'Pune, India'
 
