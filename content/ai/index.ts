@@ -19,7 +19,7 @@ export type { Pillar } from './pillars'
 export { BLOG, blog, blogList, readingFor, pairsWithOf } from './links'
 
 export const BASE = '/services/ai'
-export const WA_NUMBER = '918485885141'
+export const WA_NUMBER = '919970445198'
 
 export const BRANCHES: Branch[] = [workflow, voice, whatsapp, commerce, hr, ugc, content, proposal, finance]
 

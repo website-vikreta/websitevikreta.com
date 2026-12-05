@@ -16,7 +16,7 @@
 - Demos: simulated in-page + recorded videos + "request a demo" (we send link).
 - Personas **Meher, Ira, Arjun**: our own AI teammates (face + voice), **not licensed out**. We run the company with them: a group chat of 4 employees + the AI agents, talked to like people ("Meher, generate offer letter for Neel", "Ira, schedule LinkedIn post for tomorrow 10am", "Arjun, status on the sales call?"). They also act as AI influencers / UGC presenters for our marketing.
 - Named clients OK: SimpliHome, SBP, Blancora (+ others owner lists).
-- WhatsApp: +91 84858 85141. US-hours coverage and "reply within 1 business day" OK to claim.
+- WhatsApp: +91 99704 45198. US-hours coverage and "reply within 1 business day" OK to claim.
 - Old `origin/feat/whatsapp-automation-page` retires when the new page ships.
 - Placeholders allowed. Owner fills real numbers later (see §9 register).
 
