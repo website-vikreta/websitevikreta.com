@@ -101,7 +101,7 @@ const PAGES: Record<string, string> = {
   'Automation & Ops': '/services/ai/automation-ops',
   'AI Content & Ads': '/services/ai/ai-content-ads',
   'AI Search Visibility': '/services/ai/ai-search-visibility',
-  'AEO & GEO': '/services/digital-marketing',
+  'AEO & GEO': '/services/digital-marketing/aeo-geo',
   'SEO Foundations': '/services/digital-marketing/seo-foundations',
   'Technical SEO': '/services/digital-marketing/seo-foundations/technical-seo',
   'Local SEO': '/services/digital-marketing/seo-foundations/local-seo',

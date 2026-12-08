@@ -3,6 +3,9 @@
 /* ---------- page rhythm ---------- */
 .mk-main{display:block}
 .mk-hero{padding:calc(72px + clamp(40px,6vw,80px)) 0 clamp(72px,7vw,108px)}
+.mk-main[data-service="aeo-geo"] .mk-hero{position:relative}
+.mk-main[data-service="aeo-geo"] .mk-hero .wv-grid-bg{z-index:0}
+.mk-main[data-service="aeo-geo"] .mk-hero-in{position:relative;z-index:1}
 .mk-hero-in{display:grid;grid-template-columns:1fr;gap:clamp(32px,6vw,64px);align-items:center}
 .mk-hero-copy{max-width:min(100%,560px)}
 @media (min-width:1080px){
@@ -19,6 +22,11 @@
 .mk-trust-item strong{display:block;font-size:clamp(17px,1.6vw,20px);margin-bottom:6px;letter-spacing:-.01em}
 .mk-trust-item p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
 .mk-logos{padding-block:clamp(8px,2vw,24px)}
+/* AEO & GEO: the labelled client row belongs to the hero, then the yellow band */
+.mk-hero-foot.mk-hero-foot{margin-top:0;display:grid;gap:14px}
+.mk-hero-foot>span{display:block;font-size:13px;color:var(--muted)}
+.mk-hero-foot .wv-mq{min-width:0}
+@media (min-width:960px){.mk-hero-foot{grid-template-columns:auto 1fr;align-items:center;gap:32px}}
 .mk-cards{padding-block:clamp(8px,2vw,24px)}
 .mk-card-grid{display:grid;gap:clamp(20px,4vw,32px);grid-template-columns:1fr}
 @media (min-width:900px){.mk-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -36,6 +44,24 @@
 .mk-card-links a:hover{color:var(--gold)}
 .mk-card-links .wv-arrow{transition:transform .25s var(--e)}
 .mk-card-links a:hover .wv-arrow{transform:translate(3px,-3px)}
+
+/* AEO & GEO: same ink/yellow card hover as the Applied AI explore cards */
+.mk-main[data-service="aeo-geo"] .mk-card{overflow:hidden;isolation:isolate;transition:background-color .35s,color .35s,border-color .35s,transform .35s var(--e)}
+.mk-main[data-service="aeo-geo"] .mk-card::before{display:none}
+.mk-main[data-service="aeo-geo"] .mk-card::after{content:"";position:absolute;top:-48px;right:-48px;width:128px;height:128px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:-1;transition:background-color .35s}
+@media (hover:hover){
+  .mk-main[data-service="aeo-geo"] .mk-card:hover,
+  .mk-main[data-service="aeo-geo"] .mk-card:focus-within{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none;transform:translateY(-6px)}
+  .mk-main[data-service="aeo-geo"] .mk-card:hover::after,
+  .mk-main[data-service="aeo-geo"] .mk-card:focus-within::after{background:var(--y)}
+  .mk-main[data-service="aeo-geo"] .mk-card:hover p,
+  .mk-main[data-service="aeo-geo"] .mk-card:focus-within p{color:#d6d4cc}
+  .mk-main[data-service="aeo-geo"] .mk-card:hover .mk-card-links li,
+  .mk-main[data-service="aeo-geo"] .mk-card:focus-within .mk-card-links li{border-color:#ffffff1a}
+  .mk-main[data-service="aeo-geo"] .mk-card:hover .mk-card-links a:hover,
+  .mk-main[data-service="aeo-geo"] .mk-card:focus-within .mk-card-links a:hover{color:var(--y)}
+}
+@media (prefers-reduced-motion:reduce){.mk-main[data-service="aeo-geo"] .mk-card,.mk-main[data-service="aeo-geo"] .mk-card::after{transition:none}.mk-main[data-service="aeo-geo"] .mk-card:hover{transform:none}}
 .mk-steps{display:grid;gap:14px}
 @media (min-width:760px){.mk-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mk-step{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
@@ -63,7 +89,7 @@
 .mk-subline{margin:0 0 2px;padding:8px 12px;border-left:3px solid var(--y);font-size:13px;font-weight:600;color:var(--muted)}
 
 /* ---------- hero board ---------- */
-.mk-stage{position:relative;width:100%;-webkit-user-select:none;user-select:none}
+.mk-hero-stage{position:relative;width:100%;-webkit-user-select:none;user-select:none}
 .mk-board{display:flex;flex-direction:column;gap:10px;background:var(--canvas);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 36px 70px -34px color-mix(in srgb,var(--ink) 55%,transparent)}
 .mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0}
 .mk-brand{font-size:13px;color:var(--muted)}
@@ -202,3 +228,74 @@
 @media (prefers-reduced-motion:reduce){
   .mk-proc-chart i{animation:none}
 }
+
+/* ---------- AEO & GEO: hero answer-engine desk ---------- */
+.mk-aeo-stage{isolation:isolate}
+@media (min-width:1080px){
+  .mk-main[data-service="aeo-geo"] .mk-aeo-stage::before{content:"";position:absolute;inset:22px -14px -18px 18px;border-radius:26px;background:var(--y);z-index:0}
+  .mk-aeo-stage .mk-board{position:relative;z-index:1}
+}
+.mk-aeo-stage .mk-board.is-aeo{gap:10px}
+.mk-aeo-engines{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.mk-aeo-engine{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid color-mix(in srgb,var(--surface) 30%,transparent);border-radius:999px;font-size:10px;font-weight:600;opacity:.4;transition:opacity .4s var(--e),border-color .4s var(--e)}
+.mk-aeo-engine.is-on{opacity:1;border-color:var(--y)}
+.mk-aeo-engine img{width:13px;height:13px;object-fit:contain;padding:1px;border-radius:3px;background:var(--surface)}
+.mk-aeo-answer,.mk-aeo-signals{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (min-width:620px){.mk-aeo-answer,.mk-aeo-signals{min-height:232px}}
+.mk-aeo-lines{display:grid;gap:6px;margin-top:2px}
+.mk-aeo-lines p{margin:0;font-size:10.5px;line-height:1.4;opacity:0;transform:translateY(5px);transition:opacity .4s var(--e),transform .4s var(--e)}
+.mk-aeo-lines p.is-on{opacity:1;transform:none}
+.mk-aeo-answer .mk-cite{margin-top:auto;opacity:0;transform:translateY(6px);transition:opacity .45s var(--e),transform .45s var(--e)}
+.mk-aeo-answer .mk-cite.is-on{opacity:1;transform:none}
+.mk-aeo-checks{display:grid;gap:5px}
+.mk-aeo-check{display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid var(--line);border-radius:7px;background:var(--canvas);font-size:10px;font-weight:600;opacity:.45;transform:translateY(4px);transition:opacity .4s var(--e),transform .4s var(--e),border-color .4s var(--e)}
+.mk-aeo-check>span{display:grid;place-items:center;flex:none;width:14px;height:14px;border-radius:50%;background:var(--y);color:var(--ink);font-size:8px;font-weight:800}
+.mk-aeo-check.is-on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.mk-aeo-stage .mk-foot>span:first-child{max-width:78%;line-height:1.3}
+@media (prefers-reduced-motion:reduce){
+  .mk-aeo-engine,.mk-aeo-lines p,.mk-aeo-answer .mk-cite,.mk-aeo-check{transition:none}
+}
+
+/* ---------- AEO & GEO: how it runs, same rail as the web leaf pages ---------- */
+.mk-rail{background:var(--surface);border-top:1px solid var(--line)}
+.mk-rail-steps{display:grid;gap:16px;grid-template-columns:1fr;position:relative;list-style:none;margin:0;padding:0}
+.mk-rail-steps .wv-step{width:auto;min-height:300px;justify-content:flex-start;gap:56px;background:var(--canvas)}
+.mk-rail-steps .wv-step h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1}
+.mk-rail-steps .wv-step p{color:var(--muted);font-size:15.5px;line-height:1.55;transition:color .3s}
+.mk-rail-steps .wv-step:hover{background:var(--ink);color:#fff}
+.mk-rail-steps .wv-step:hover p{color:#d6d4cc}
+.mk-rail-dim{display:none;align-items:center;gap:12px;margin-bottom:22px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mk-rail-dim i{flex:1;border-top:1px solid var(--line-d);position:relative}
+.mk-rail-dim i b{position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--y);transform-origin:0 50%}
+.mk-rail-dim i::before,.mk-rail-dim i::after{content:"";position:absolute;top:-5px;width:1px;height:10px;background:var(--ink);opacity:.4}
+.mk-rail-dim i::before{left:0}.mk-rail-dim i::after{right:0}
+@media (max-width:719px){.mk-rail-steps .wv-step{min-height:220px;gap:30px}}
+@media (min-width:720px){.mk-rail-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.mk-rail-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.mk-rail-dim{display:flex}}
+
+/* ---------- AEO & GEO: who this is for, richer cards ---------- */
+.mk-audience{background:var(--surface);border-top:1px solid var(--line)}
+.mk-aud-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.mk-aud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.mk-aud-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mk-aud-card{position:relative;display:flex;flex-direction:column;gap:12px;min-height:100%;padding:clamp(20px,2.4vw,28px);border:1px solid var(--line);border-radius:20px;background:var(--canvas);transition:transform .3s var(--e),border-color .3s var(--e),box-shadow .3s var(--e)}
+.mk-aud-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:0 24px 48px -28px color-mix(in srgb,var(--ink) 30%,transparent)}
+.mk-aud-n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--y);color:var(--ink);font:400 24px/1 var(--display)}
+.mk-aud-card h3{font:600 clamp(18px,1.8vw,21px)/1.2 var(--sans);letter-spacing:-.01em}
+.mk-aud-card>p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.mk-aud-prompt{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.mk-aud-prompt>span{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mk-aud-prompt>p{margin:5px 0 0;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.mk-aud-card{transition:none}.mk-aud-card:hover{transform:none}}
+
+/* AEO & GEO: third "what we do" card fills the grid with the honest boundary */
+.mk-main[data-service="aeo-geo"] .mk-card.mk-card-note{background:var(--ink);border-color:var(--ink);color:var(--surface);justify-content:flex-start}
+.mk-main[data-service="aeo-geo"] .mk-card.mk-card-note::after{display:none}
+.mk-main[data-service="aeo-geo"] .mk-card.mk-card-note:hover{background:var(--ink);border-color:var(--ink);transform:none;box-shadow:none}
+.mk-note-kicker{align-self:flex-start;padding:5px 10px;border-radius:999px;background:var(--y);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.mk-card-note h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1}
+.mk-card-note p{color:#d6d4cc}
+.mk-note-list{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid #ffffff1a}
+.mk-note-list li{display:flex;gap:8px;font-size:13px;line-height:1.4;color:#d6d4cc}
+.mk-note-list li+li{margin-top:7px}
+.mk-note-list li::before{content:"";flex:none;width:10px;height:2px;margin-top:.55em;background:var(--y)}

@@ -31,8 +31,9 @@ export default async function Page({ params }: P) {
   return (
     <AutomationShell>
       <JsonLd data={subSchema(s, p)} />
-      <main className="mk-main wv-ax-glow">
+      <main className="mk-main wv-ax-glow" data-service={s.slug}>
         <section className="mk-hero">
+          {s.slug === 'aeo-geo' && <div className="wv-grid-bg" aria-hidden />}
           <div className="wv-wrap mk-hero-in">
             <div className="mk-hero-copy">
               <HeroCopy h1={[p.name]} sub={p.oneLiner} interest={p.name} waText={waText} />
