@@ -307,9 +307,70 @@ export const QUOTES = [
   { quote: 'Excellent design skills. They quickly prototyped what I had in mind, then programmed it, and adjusted well as requirements changed.', name: 'Abhinav Singh', role: 'Co-founder, JAXL', avatar: asset('testimonials/Abhinav_Singh.webp') },
 ]
 
-export const WORK = [
-  { client: 'Simpli Home', slug: 'simpli-home', logo: '/client-logos/simpli-home.svg', logoH: 30, title: '20 hours of image work cut to one', tags: ['AI Automation', 'Figma', 'Media ops'], metric: '20h→1h', metricLabel: 'per collection', image: IMG.laptop, year: '2026' },
-  { client: 'Sustainable Bitcoin Protocol', slug: 'sustainable-bitcoin-protocol', logo: '/client-logos/sustainable-bitcoin-protocol.svg', logoH: 36, title: 'From rough MVP to a real product', tags: ['UI/UX', 'Design system', 'Web app'], metric: '120+', metricLabel: 'screens on one system', image: IMG.swatch, year: '2025' },
-  { client: 'AP Cleanco', slug: 'ap-cleanco', logo: '/client-logos/ap-cleanco.svg', logoH: 32, title: 'No web presence to top local result', tags: ['Website', 'Local SEO', 'Copy'], metric: 'Top 3', metricLabel: 'in local search', image: IMG.web, year: '2025' },
-  { client: 'Smart Physio+', logo: '/client-logos/smart-physio-plus.png', logoH: 32, title: 'A new website that ranks on Google', tags: ['Website', 'Google Business', 'SEO + AEO'], metric: 'Local SEO', metricLabel: 'site built from scratch', image: IMG.analytics, year: '2026' },
+// Every featured card uses a real project visual, or a typographic card when
+// there is no honest screenshot. No stock photography in this section.
+export type WorkItem = {
+  client: string
+  slug?: string
+  logo: string
+  logoH: number
+  title: string
+  tags: string[]
+  metric: string
+  metricLabel: string
+  image?: string
+  imageAlt?: string
+  year: string
+}
+
+export const WORK: WorkItem[] = [
+  {
+    client: 'Simpli Home',
+    slug: 'simpli-home',
+    logo: '/client-logos/simpli-home.svg',
+    logoH: 30,
+    title: '20 hours of image work cut to one',
+    tags: ['AI Automation', 'Figma', 'Media ops'],
+    metric: '20h→1h',
+    metricLabel: 'per collection',
+    image: '/services/web-development/proof/simpli-home.webp',
+    imageAlt: 'Simpli Home website homepage with its product navigation and seasonal sale banner',
+    year: '2026',
+  },
+  {
+    client: 'Sustainable Bitcoin Protocol',
+    slug: 'sustainable-bitcoin-protocol',
+    logo: '/client-logos/sustainable-bitcoin-protocol.svg',
+    logoH: 36,
+    title: 'From rough MVP to a real product',
+    tags: ['UI/UX', 'Design system', 'Web app'],
+    metric: '120+',
+    metricLabel: 'screens on one system',
+    image: '/services/web-development/proof/sustainable-bitcoin-protocol.webp',
+    imageAlt: 'Sustainable Bitcoin Protocol website homepage with the Where Climate Mandated Capital Meets Bitcoin headline',
+    year: '2025',
+  },
+  {
+    client: 'AP Cleanco',
+    slug: 'ap-cleanco',
+    logo: '/client-logos/ap-cleanco.svg',
+    logoH: 32,
+    title: 'No web presence to top local result',
+    tags: ['Website', 'Local SEO', 'Copy'],
+    metric: 'Top 3',
+    metricLabel: 'in local search',
+    image: '/services/web-development/proof/ap-cleanco.webp',
+    imageAlt: 'AP Cleanco garage cleaning website homepage on desktop',
+    year: '2025',
+  },
+  {
+    client: 'Smart Physio+',
+    logo: '/client-logos/smart-physio-plus.png',
+    logoH: 32,
+    title: 'A new website that ranks on Google',
+    tags: ['Website', 'Google Business', 'SEO + AEO'],
+    metric: 'Local SEO',
+    metricLabel: 'site built from scratch',
+    year: '2026',
+  },
 ]
