@@ -244,9 +244,19 @@ function WorkCard({ w, i, total }: { w: (typeof WORK)[number]; i: number; total:
   return (
     <div ref={ref} className="wv-stack-slot" style={{ top: `calc(96px + ${22 * i}px)` }}>
       <motion.article className="wv-card" style={{ scale }}>
-        <Link href={'slug' in w ? `/work/${w.slug}` : '/work'} className="wv-card-link" aria-label={`${w.client}: ${w.title}`}>
+        <Link href={w.slug ? `/work/${w.slug}` : '/work'} className="wv-card-link" aria-label={`${w.client}: ${w.title}`}>
           <div className="wv-card-img">
-            <Photo src={w.image} alt={`${w.client} campaign`} sizes="(min-width: 960px) 60vw, 100vw" />
+            {w.image ? (
+              <div className="wv-card-shot">
+                <Photo src={w.image} alt={w.imageAlt ?? `${w.client} project`} sizes="(min-width: 960px) 60vw, 100vw" />
+              </div>
+            ) : (
+              <div className="wv-card-type" aria-hidden>
+                <span>{w.client}</span>
+                <strong>{w.metric}</strong>
+                <em>{w.metricLabel}</em>
+              </div>
+            )}
           </div>
           <div className="wv-card-body">
             <div className="wv-card-top">
@@ -311,7 +321,9 @@ function useDesktop(q = '(min-width: 960px)') {
 }
 
 function Process() {
-  const desktop = useDesktop()
+  // `(min-width: 0px)` is true on every viewport once hydrated; using the
+  // existing media hook keeps the server and first client render unpinned.
+  const mounted = useDesktop('(min-width: 0px)')
   const reduce = useReducedMotion()
   const section = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -319,15 +331,23 @@ function Process() {
   useEffect(() => {
     const measure = () => {
       const t = track.current
-      if (t) setDist(Math.max(0, t.scrollWidth - window.innerWidth + 48))
+      // Desktop keeps its existing end gap; phones/tablets need a smaller one
+      // so the final image is not clipped at the end of the horizontal track.
+      if (t) setDist(Math.max(0, t.scrollWidth - window.innerWidth + (window.innerWidth < 960 ? 16 : 48)))
     }
     measure()
+    const t = track.current
+    const ro = t ? new ResizeObserver(measure) : null
+    if (t) ro?.observe(t)
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [desktop])
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [mounted])
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] })
   const x = useTransform(scrollYProgress, [0.05, 0.95], [0, -dist])
-  const pinned = desktop && !reduce
+  const pinned = mounted && !reduce
   return (
     <section ref={section} id="process" className={`wv-process${pinned ? ' is-pinned' : ''}`}>
       <div className="wv-process-sticky">

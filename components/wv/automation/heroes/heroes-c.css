@@ -1,6 +1,7 @@
 /* Hero agent C: UGC wall, content calendar, proposal build. wv tokens only. Motion: transform/opacity/clip-path, one ease. */
 .wv-hc{--e:cubic-bezier(.16,1,.3,1);position:relative;margin-top:var(--header-h,72px);min-height:calc(100svh - var(--header-h,72px));display:flex;overflow:hidden;background:none}
-.wv-hc-in{display:grid;gap:16px;align-content:center;padding-block:16px;width:100%;min-width:0}
+.wv-hc .wv-grid-bg{z-index:0;-webkit-mask-image:none;mask-image:none}
+.wv-hc-in{position:relative;z-index:1;display:grid;gap:16px;align-content:center;padding-block:16px;width:100%;min-width:0}
 .wv-hc-in>*{min-width:0}
 @media (min-width:960px){.wv-hc-in{grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);gap:36px;align-items:center;padding-block:20px}}
 .wv-hc .wv-ax-h1{font-size:clamp(36px,min(5.6vw,9vh),96px)}

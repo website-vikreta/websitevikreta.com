@@ -35,6 +35,7 @@ export default function ProposalHero({ branch, product }: { branch: Branch; prod
   const rfp = product?.slug === 'rfp-response-automation'
   return (
     <section ref={ref} className="wv-hc wv-hc-prop" aria-label={product?.name ?? branch.name}>
+      <div className="wv-grid-bg" aria-hidden />
       <div className="wv-wrap wv-hc-in">
         <HeroCopy {...heroCopyProps(branch, product, 'Arjun turns your call notes into a finished proposal before you hang up.')} />
         <div className="wv-hc-stage is-split">

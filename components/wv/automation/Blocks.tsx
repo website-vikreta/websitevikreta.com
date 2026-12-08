@@ -4,12 +4,11 @@ import { BASE, BRANCHES, PERSONAS, getProduct } from '@/content/ai'
 import { CLIENTS } from '@/content/ai/logos'
 import { blogList, readingFor, pairsWithOf } from '@/content/ai/links'
 import { showPlaceholders } from '@/lib/ai-automations-seo'
-import { Arrow, Reveal } from '../ui'
-import { Avatar } from './Persona'
 import { DemoSlot } from './DemoSlot'
 import { PrefillLink } from './LeadForm'
 import { RichText } from './RichText'
 import { Sec } from './Sections'
+import { RelatedCards } from './RelatedCards'
 import { ReadCards } from './closing'
 import './product.css'
 
@@ -60,20 +59,17 @@ export function PairsWith({ branch }: { branch: Branch }) {
   const pair = pairsWithOf(branch.slug, branch.pairsWith)
   return (
     <Sec title={['Pairs well', 'with']} accent={1}>
-      <div className="wv-ax-pairs">
-        {pair.map((b, i) => (
-          <Reveal key={b.slug} delay={i * 0.05}>
-            <Link key={b.slug} href={`${BASE}/${b.slug}`} className="wv-ax-rel">
-              <span className="wv-ax-rel-top">
-                <Avatar persona={PERSONAS[b.persona]} px={44} />
-                <strong>{b.name}</strong>
-              </span>
-              <span className="wv-ax-rel-s">{PERSONAS[b.persona].name}: {b.usp}</span>
-              <Arrow size={16} />
-            </Link>
-          </Reveal>
-        ))}
-      </div>
+      <RelatedCards
+        label="Pairs well with"
+        cards={pair.map((b) => ({
+          id: b.slug,
+          title: b.name,
+          blurb: `${PERSONAS[b.persona].name}: ${b.usp}`,
+          href: `${BASE}/${b.slug}`,
+          cta: `Explore ${b.name}`,
+          persona: PERSONAS[b.persona],
+        }))}
+      />
     </Sec>
   )
 }
@@ -99,22 +95,18 @@ export function RelatedProducts({ branch, product, related }: { branch: Branch; 
   }
   return (
     <Sec title={['Keep', 'exploring']} accent={1}>
-      <div className="wv-axp-related">
-        {picks.slice(0, 3).map(({ b, p }) => {
-          const inner = (
-            <>
-              <span className="wv-ax-rel-top"><Avatar persona={PERSONAS[p.persona]} px={40} /><strong>{p.name}</strong></span>
-              <span className="wv-ax-rel-s">{p.oneLiner}</span>
-              <Arrow size={16} />
-            </>
-          )
-          return p.page ? (
-            <Link key={b.slug + p.slug} href={`${BASE}/${b.slug}/${p.slug}`} className="wv-ax-rel">{inner}</Link>
-          ) : (
-            <PrefillLink key={b.slug + p.slug} interest={p.name} className="wv-ax-rel">{inner}</PrefillLink>
-          )
-        })}
-      </div>
+      <RelatedCards
+        label="Keep exploring"
+        cards={picks.slice(0, 3).map(({ b, p }) => ({
+          id: `${b.slug}/${p.slug}`,
+          title: p.name,
+          blurb: p.oneLiner,
+          href: p.page ? `${BASE}/${b.slug}/${p.slug}` : undefined,
+          prefill: p.page ? undefined : p.name,
+          cta: `Explore ${p.name}`,
+          persona: PERSONAS[p.persona],
+        }))}
+      />
       <p className="wv-ax-more">
         Part of <Link href={`${BASE}/${branch.slug}`} className="wv-ax-inl">{branch.name}</Link>. See the whole team on <Link href={BASE} className="wv-ax-inl">AI automations</Link>.
       </p>

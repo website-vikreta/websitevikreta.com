@@ -4,28 +4,18 @@
 
 ## Current Task
 <!-- What are we building right now? -->
-Automation & Ops pillar (`/services/ai/automation-ops`) hero art redesign — real behaving image matching sub-page content. The abstract hub-and-spoke graph was rejected by the user; replaced with a 4-panel live "back office board":
-1. `components/wv/automation/heroes/AutomationOpsHeroArt.tsx` — four realistic animated scenes, one per child page, on one shared `useClock` loop: Workflows (Form→CRM→Slack→Gmail nodes light up, `Steps run, no hand-offs 4/4` — factual, no invented hours-saved figure); HR (Meher's face + one-line command types out, offer letter fields fill, signature draws, "Sent for e-sign ✓"); Proposals (Arjun's discovery note → 4 pages Cover/Scope/Timeline/Investment → "Sent · Opened 2×"); Finance (INV-1042 with real line items from FinanceHero, status Sent → Reminder → Reminder → PAID stamp in a reserved band). Real personas + tool marks, wv tokens only, final frame on SSR/reduced motion.
-2. `app/services/ai/pillar.css` — ao-* board styles: 2×2 grid (1 col < 620px), compact realistic cards, staggered reveal transitions, PAID stamp given its own bottom band so it never overlaps amounts (verified 0 overlaps at 1440px + 390px with reduced motion).
-3. `app/services/ai/PillarPage.tsx` — automation-ops uses AutomationOpsHeroArt + dynamic trust items from branch USPs (Workflow/HR/Proposals/Finance).
-4. `content/ai/pillars.ts` — added `reading` array (3 blog posts) to automation-ops.
-Done: tsc --noEmit clean, eslint 0 errors (1 expected `<img>` warning for small SVG tool marks), all 18 vitest pass, `npm run build` passes (241 static pages). Layout verified in Chrome via Playwright at 1440/900/390px: no broken images, no console errors, no text overlaps, no horizontal overflow. Uncommitted on `feat/automation-ops-pillar` per user request.
+Home (`/`) mobile responsiveness, the Applied AI explore cards and the AEO & GEO service page are now committed on `feat/ai-explore-cards` (based on `releases/2026-11` @ `5987b8f`). Pushed for review against `releases/2026-11`. No merge until the PR is reviewed.
 
-Also done on the same branch: `ai-content-ads` pillar (`/services/ai/ai-content-ads`) hero art + Keep reading:
-1. New `components/wv/automation/heroes/AiContentAdsHeroArt.tsx` — "content studio" board: one typed brief (Ira) with Approved chip → two real child scenes on one clock. Content Automation: 5 posts appear across WordPress/LinkedIn/X/Instagram/Mailchimp with a real `8→13 /13` scheduler count. AI UGC Ads: 3 vertical ad cards (real hooks/views from `UgcHero`), platform chips, AI-disclosed label, `TOP` badge and a curiosity chip that flips "Which hook will win?" → "Hook 1 won → making 3 more". CSS `ais-*` in `pillar.css`.
-2. `PillarPage.tsx` — renders the new art for ai-content-ads; trust items now use branch USPs for every pillar with branches except conversational-ai (which keeps its hand-written channel copy). ai-content-ads trust now shows Content Automation + AI UGC Ads instead of voice/WhatsApp/commerce.
-3. `pillars.ts` — added 3 `reading` posts to ai-content-ads (Google AI search guide, human oversight, AI automation ROI); previously fell back to 2.
-Verified in Chrome at 1440/900/390px: all final-frame states present, 0 broken images, 0 console errors, 0 overflow, 3 blog links, no text overlaps. tsc clean, eslint 0 errors (1 expected img warning), 18/18 tests. Skipped `npm run build` to avoid clearing `.next` under the user's running dev server on port 3000; no routes or next.config changed.
+Scope: `app/wv.css` for <960px (`/* wv: mobile responsiveness */`), `components/wv/Home.tsx` (`Process()` pinning), and `e2e/specs/marketing/home.spec.ts`. Copy unchanged; >=960px desktop rules untouched.
+- 320/390: header logo, `.wv-link`, hero Upwork badge, quote dots, footer links, CTA meta and Ask-AI pills now get >=44px hit areas; hero spinner moved to `top:32%` so it clears the badge; stats numbers use `clamp(38px,10vw,52px)` with full-width labels; CTA gap is 16px.
+- Section headers: fixed a duplicate `.wv-sec-head` rule that forced the desktop `1fr auto` grid at every width, stacking "What we build" / "Featured projects" one letter per line on phones. Below 960px the head is one column and `.wv-sec-aside` is left-aligned; desktop keeps the two-column right-aligned layout.
+- Process: the same pinned, scroll-driven horizontal flow now runs at 320/390/768 as well as desktop. Below 960px the header is one column, cards are `78vw` (`82vw` image), the section is `400vh` (`350vh` at 720-959px), and the track end gap is 16px so the final image is fully visible; >=960px keeps `300vh`, 380/520px cards and the 48px gap. Reduced motion still gets the vertical stack.
+- 720-959: service rows become a compact text/image grid (row height 576px -> 292px at 768px). Marquee logos capped at 38px globally with `width:auto` (tallest 44px mark used to spill).
+- World-map CTA is hidden on `/` by `HideOnHome`, so there is no home instance to fix. Verified 0 horizontal overflow and 0 visible overlaps at 320/390/768/1024/1440.
+- Verification: `npm run typecheck`, `npm run lint` (0 errors, 35 pre-existing warnings), `npm test` (26/26), `npm run build` (275 static pages) and home e2e (22/22, incl. heading-stacking + mobile process-flow regression tests) all pass. Reduced-motion 390px check: unpinned, grid track, 0 overflow.
+- Still needed: real iOS Safari + Android Chrome device QA (only headless Chromium emulation was available).
 
-Also done on the same branch: `ai-search-visibility` pillar (`/services/ai/ai-search-visibility`). This pillar has NO AI child branches — it links to `/services/digital-marketing` (SEO & GEO), so source content there, not in `/services/ai/branches`.
-1. New `components/wv/automation/heroes/AiSearchVisibilityHeroArt.tsx` — "answer engine desk": buyer question “Who does GEO for small businesses?” goes to ChatGPT / Perplexity / Google AI (Perplexity has no logo in TOOL_LOGOS → letter fallback), an AI answer forms with a citation card to Website Vikreta, and the 5 real change areas from the pillar FAQ (answer-first content, schema markup, entity signals, crawler access, internal links) check in. Honest caveat shown: no guaranteed citations, we check where you appear. Footer mirrors the three SEO & GEO focus areas. CSS `aus-*` in `pillar.css`. `START = 700` (not 4000) so the whole story actually animates on first play.
-2. `PillarPage.tsx` — renders new art for ai-search-visibility; added `SEARCH_VISIBILITY_TRUST` using the real SEO & GEO focus areas (SEO & GEO foundations, Content & growth systems, Paid & local campaigns). Trust selection is now explicit per pillar: conversational-ai → hand-written channels, ai-search-visibility → SEO & GEO focus areas, all others → branch USPs.
-3. `pillars.ts` — added 3 `reading` posts to ai-search-visibility (Google AI search guide, AI strategy outcomes, AI automation ROI); previously fell back to 2.
-Verified in Chrome at 1440/900/390px and with live motion sampled across the loop: full sequence plays, final frame complete, no overlaps/overflow/broken images/console errors. tsc clean, eslint 0 errors (1 expected img warning), 18/18 tests. Still no build (user's dev server on 3000 left running). Nothing committed.
-
-Previous: Digital Marketing page (`/services/digital-marketing`) — built out from `ComingSoonPage` to a full page, same conversion spine as Apps & CRM: Hero → Pain → Solution → HowWeWork → Proof → FAQ → Contact. New `sections/` folder + `DigitalMarketingClient.tsx`. New `#marketing-audit` popup config added to `AuditModalProvider.tsx`. Proof section is a single AP Cleanco project card + its testimonial (only real project tagged local SEO). FAQ is a new page-local array (`dm-1`–`dm-4`), not a filtered `ALL_FAQS` subset. `tsc --noEmit` and `eslint` clean. See learning.md's 2026-08-24 `[Page] Digital Marketing` entry (and its 2026-08-28 update) for exact details.
-
-New design language `wv` shipped on the homepage and global header/footer (commit `3d6f391`, branch `feat/navbar-update-2026-11`). Agent instructions rewritten around it on 2026-10-30. Next: migrate inner pages to `wv`.
+AI explore cards: new `components/wv/automation/{ExploreCards,RelatedCards}.tsx` + `explore.css`, adopted on the AI hub, pillars and branch/product closers; pillar pages also get the friction block and yellow band. AEO & GEO: new `AeoHeroArt` + `AeoProcess` on `/services/digital-marketing/aeo-geo`, plus audience cards and the no-shortcuts card. See learning.md entries dated 2026-12-07 and 2026-12-08.
 
 ## Locked Decisions
 
@@ -34,29 +24,20 @@ New design language `wv` shipped on the homepage and global header/footer (commi
 - Type: Anton (display, uppercase) + Inter Tight (text). No other faces.
 - Motion: `motion/react` + Lenis, primitives in `components/wv/ui.tsx`, ease `[0.16, 1, 0.3, 1]`. No new GSAP.
 - Header/footer: `components/wv/SiteChrome.tsx`, mounted in `app/layout.tsx`.
-- Homepage: `WvPage` → `components/wv/Home.tsx`, copy in `components/wv/data.ts`.
+- Homepage: `WvPage` -> `components/wv/Home.tsx`, copy in `components/wv/data.ts`.
 - Target emotion: relieved. Proof is real only, never invented.
 
 ## Legacy (still live, do not extend)
 
-Inner pages (`/services/*`, `/work`, `/about`, `/blog`, `/contact`, …) use the old system: `components/sections/*`, `components/ui/*`, GSAP, `Reveal.tsx`, Utile font, `--color-*` tokens, global `CTASection`. `components/home/*` + `.home-*` CSS are an abandoned homepage draft, unused.
+Inner pages (`/services/*`, `/work`, `/about`, `/blog`, `/contact`, ...) use the old system: `components/sections/*`, `components/ui/*`, GSAP, `Reveal.tsx`, Utile font, `--color-*` tokens, global `CTASection`. `components/home/*` + `.home-*` CSS are an abandoned homepage draft, unused.
 
 ## Open
 
 - Inner-page migration order.
 - Real photography to replace Unsplash `IMG` placeholders.
+- Real-device responsive QA for home (iOS Safari, Android Chrome).
 
 ## Last Updated
-2026-09-19 (latest) — Cart recovery's static phone replaced with `AbandonedCartDemo`: a looping storefront-to-WhatsApp mock (browse → add to cart → leave → the three recovery messages arrive), driven by the section's own `MESSAGES` array so copy and bubbles can't drift. `WhatsAppPhoneShell` split into `PhoneFrame` / `PhoneStatusBar` / `WhatsAppScreen` with fixed chrome heights so two different screens can share one bezel without it resizing; shared bubble keyframes moved into the shell (they were injected by `PhoneDemo` alone, which `HeroJourneyPhone` had been quietly depending on). See learning.md's `[Component]` entry.
+2026-12-08 — home responsive pass, AI explore cards and AEO & GEO page committed on `feat/ai-explore-cards`; PR pending against `releases/2026-11`. See learning.md's `[Responsive]`, `[Component]` and AEO entries for exact rules.
 
-Previous: 2026-09-19 — WhatsApp page density pass from a user screenshot review: logo rail unboxed and IndiaMART given a real (user-supplied, heavy 386 KB) logo; Hero's 3-stat row and "Works with your existing stack" label cut so logos stand alone; Packages savings now a green `Save ₹1,500 · 7%` pill that re-fades on cycle switch; Onboarding lost its "7 to 14" callout box (the number is accent-coloured in the heading instead), its `Phase 01` eyebrows and its 01–12 step numbers, and got `min-h-12` on phase detail copy so the four cards stop misaligning; "No answer in 24 hours" section deleted; ProductReveal's 8-tag journey row cut and FEATURES trimmed 7 → 4; cart-recovery 3-message block flipped to phone-left. Details in learning.md's `[Pass]` entry — note it deliberately reverses the earlier `[Content]` 8-tag-row entry. The IndiaMART asset was then cut from 386 KB to 15 KB by keeping only the wordmark paths and dropping the gradient-traced emblem.
-
-Previous: 2026-09-19 — WhatsApp automation consistency audit + fix pass: accent color cut from 17+ uses to 2 (Hero word + Packages featured strip) to match sitewide budget; dead `SnakePath.tsx` deleted; `IntegrationLogoRail` no longer hotlinks an external GitHub repo (Shopify/Meta now local, rest are initial marks); three duplicated phone-mockup components collapsed into shared `WhatsAppPhoneShell.tsx`; one stray `rounded-md` card squared off; COD-steps and Proof-cases grids pushed from `sm` to `md` breakpoint (were cramped on small tablets). Full findings + rationale in learning.md's 2026-09-19 `[Audit]` entry — also flags that the 2026-09-09 S-snake/subgrid entries above no longer describe current code. **Open, not done:** `CustomerJourneySection`'s 8-step copy still reads generic/buzzwordy next to the rest of the page's specific voice — flagged as a candidate cut or rewrite, not yet touched pending a content call.
-
-Previous: 2026-09-12 — WhatsApp automation visual pass: integration chips replaced with a sharp logo rail reused in Hero + Packages; page-level cards/grids squared off, with rounded corners kept only inside phone/chat/product mockups.
-
-Previous: 2026-09-09 — WhatsApp Journey + Onboarding: shared S-snake (3+3+2 / 5+5+2).
-
-Previous: 2026-09-09 — WhatsApp Packages cards: subgrid alignment, reserved eyebrow slot, full-width CTAs.
-
-2026-10-30
+Previous: 2026-10-30 — Automation & Ops, AI Content Ads and AI Search Visibility pillar hero boards on `feat/automation-ops-pillar` (separate branch, untouched here).

@@ -45,6 +45,7 @@ export default function ContentHero({ branch, product }: { branch: Branch; produ
   const blog = product?.slug === 'seo-blog-content'
   return (
     <section ref={ref} className="wv-hc wv-hc-content" aria-label={product?.name ?? branch.name}>
+      <div className="wv-grid-bg" aria-hidden />
       <div className="wv-wrap wv-hc-in">
         <HeroCopy {...heroCopyProps(branch, product, 'Ira turns one brief into a month of scheduled posts.')} />
         <div className="wv-hc-stage">

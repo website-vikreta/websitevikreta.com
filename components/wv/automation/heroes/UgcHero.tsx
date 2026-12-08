@@ -105,6 +105,7 @@ export default function UgcHero({ branch, product }: { branch: Branch; product?:
   }, [])
   return (
     <section ref={ref} className="wv-hc wv-hc-ugc" aria-label={branch.name}>
+      <div className="wv-grid-bg" aria-hidden />
       <div className="wv-wrap wv-hc-in">
         <HeroCopy {...heroCopyProps(branch, product, 'Ira cuts UGC-style ad variants to test, in your brand voice.')} />
         <div ref={wall} className={`wv-hc-wall${paused ? ' is-paused' : ''}`}>
