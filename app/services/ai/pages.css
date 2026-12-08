@@ -15,6 +15,15 @@
 .wv-axp-main > .axh-logos,
 .wv-axp-main > .axc-logos{margin-top:0;padding-block:28px}
 
+/* keep the label visible on these pages; the base hero foot hides it below 960 */
+.axh-logos.wv-hero-foot{display:grid;gap:14px}
+.axh-logos.wv-hero-foot>span{display:block;font-size:13px;color:var(--muted)}
+.axh-logos.wv-hero-foot .wv-mq{min-width:0}
+@media (min-width:960px){.axh-logos.wv-hero-foot{grid-template-columns:auto 1fr;align-items:center;gap:32px}}
+
+/* the yellow band keeps the same 40px gap as the pillar pages */
+.wv-axp-main > .wv-band{margin-top:40px}
+
 /* closing CTA is its own band: border-top is the separator, its padding is the gap */
 .wv-axp-main > .axc-cta{margin-top:0;padding-block:64px}
 @media (min-width:960px){.wv-axp-main > .axc-cta{padding-block:88px}}
