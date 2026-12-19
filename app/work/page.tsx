@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
+import '@/app/wv.css'
+import { wvFonts } from '@/components/wv/fonts'
+import { ScrollProgress } from '@/components/wv/ui'
+import { WorkPageBody } from '@/components/wv/work/WorkPageBody'
 import { SITE_URL } from '@/config/site'
 import { CASE_STUDIES } from '@/lib/work-data'
-import { WorkPageContent } from './WorkPageContent'
 
 // 58 chars — Google truncates the SERP title around 60.
 const TITLE = 'Web Development & AI Automation Work | Website Vikreta'
@@ -95,7 +98,7 @@ const breadcrumbJsonLd = {
 
 export default function WorkPage() {
   return (
-    <>
+    <div className={`wv wv-shell wv-wk ${wvFonts}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -104,7 +107,8 @@ export default function WorkPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <WorkPageContent />
-    </>
+      <ScrollProgress />
+      <WorkPageBody />
+    </div>
   )
 }
