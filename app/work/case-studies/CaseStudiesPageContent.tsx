@@ -1,108 +1,105 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
-import { RevealText, RevealFade } from '@/components/ui/Reveal'
-import { DotGrid } from '@/components/ui/DotGrid'
-import { Button } from '@/components/ui/Button'
+import { WORK } from '@/components/wv/data'
+import { Arrow, Chevron, KineticTitle, Photo, Reveal } from '@/components/wv/ui'
 import { CASE_STUDIES } from '@/lib/work-data'
-import { CaseStudyVisual } from '@/components/sections/work/CaseStudyCard'
-import { WorkCTASection } from '@/components/sections/work/WorkCTASection'
+
+const workBySlug = new Map(WORK.filter((w) => w.slug).map((w) => [w.slug!, w]))
 
 export function CaseStudiesPageContent() {
   return (
     <main>
-      <DotGrid global />
-
-      <section className="relative overflow-hidden" aria-label="Case Studies Hero">
-        <div className="container pt-32 pb-8 md:pb-16 md:pt-40">
-          <div className="max-w-3xl">
-            <RevealText as="h1" className="text-h2 font-bold tracking-tight text-(--color-text)">
-              Case studies
-            </RevealText>
-            <RevealFade className="mt-5" delay={0.1}>
-              <p className="max-w-xl text-body-lg leading-relaxed text-(--color-text-muted)">
-                Before-and-after stories from real engagements: what was broken, what we
-                built, and what changed for the client.
-              </p>
-            </RevealFade>
-          </div>
+      <section className="wv-page wv-ws-hero" aria-label="Case Studies Hero">
+        <div className="wv-grid-bg" aria-hidden />
+        <div className="wv-wrap">
+          <Link href="/work" className="wv-ws-back">
+            <Chevron />
+            Back to work
+          </Link>
+          <h1 className="wv-h1 wv-page-h1">
+            <KineticTitle as="span" lines={['Case', 'studies']} accent={1} delay={0.08} />
+          </h1>
+          <Reveal delay={0.3}>
+            <p className="wv-page-lead">
+              Before-and-after stories from real engagements: what was broken, what we built, and what changed for the client.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="pb-16 md:pb-20" aria-label="All Case Studies">
-        <div className="container">
-          <div className="grid grid-cols-1 border-t border-l border-(--color-border) lg:grid-cols-2">
-            {CASE_STUDIES.map((study, index) => (
-              <RevealFade
-                key={study.slug}
-                delay={(index % 2) * 0.08}
-                className="border-r border-b border-(--color-border)"
-              >
-                <Link
-                  href={`/work/${study.slug}`}
-                  className="group flex h-full flex-col bg-(--color-surface) transition-colors duration-300 ease-out hover:bg-(--color-bg-muted) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-text)"
-                >
-                  <div className="p-6 md:p-8">
-                    <CaseStudyVisual study={study} />
-                  </div>
-
-                  <div className="flex flex-1 flex-col gap-5 px-6 pb-6 md:px-8 md:pb-8">
-                    <Image
-                      src={study.logo}
-                      alt={study.company}
-                      height={28}
-                      width={140}
-                      className="h-7 w-auto self-start"
-                      unoptimized
-                    />
-
-                    <span className="text-sm text-(--color-text-muted)">{study.tags}</span>
-
-                    <h2 className="text-2xl font-bold leading-snug tracking-tight text-(--color-text) sm:text-3xl">
-                      {study.title}
-                    </h2>
-
-                    <p className="text-base leading-relaxed text-(--color-text-muted)">
-                      {study.excerpt}
-                    </p>
-
-                    {study.metric ? (
-                      <p className="text-sm text-(--color-text-muted)">
-                        <span className="font-bold text-(--color-text)">{study.metric.value}</span>
-                        {' · '}
-                        {study.metric.label}
-                      </p>
-                    ) : null}
-
-                    <div className="mt-auto flex items-center gap-1.5 text-base font-medium text-(--color-text)">
-                      <span className="relative">
-                        Read full case study
-                        <span className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-(--color-text) transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100" />
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        strokeWidth={1.75}
-                        className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+      <section className="wv-ws-list" aria-label="All Case Studies">
+        <div className="wv-wrap">
+          <div className="wv-ws-grid">
+            {CASE_STUDIES.map((study, index) => {
+              const homeWork = workBySlug.get(study.slug)
+              const tags = study.tags.split('/').map((t) => t.trim())
+              return (
+                <Reveal key={study.slug} delay={(index % 2) * 0.06}>
+                  <Link href={`/work/${study.slug}`} className="wv-ws-card">
+                    <div className="wv-ws-card-media">
+                      {homeWork?.image ? (
+                        <div className="wv-ws-card-shot">
+                          <Photo
+                            src={homeWork.image}
+                            alt={homeWork.imageAlt ?? `${study.company} website preview`}
+                            sizes="(min-width: 720px) 46vw, 100vw"
+                          />
+                        </div>
+                      ) : (
+                        <div className="wv-card-type" aria-hidden>
+                          <span>{study.company}</span>
+                          <strong>{study.metric?.value ?? study.company}</strong>
+                          {study.metric?.label && <em>{study.metric.label}</em>}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                </Link>
-              </RevealFade>
-            ))}
+
+                    <div className="wv-ws-card-body">
+                      <div className="wv-ws-card-top">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- SVG/PNG client logo */}
+                        <img
+                          src={study.logo}
+                          alt={study.company}
+                          className="wv-card-logo"
+                          style={{ height: homeWork?.logoH ?? 30 }}
+                        />
+                        {homeWork?.year && <span className="wv-card-year">{homeWork.year}</span>}
+                      </div>
+
+                      <h2>{study.title}</h2>
+                      <p>{study.excerpt}</p>
+
+                      <div className="wv-card-tags">
+                        {tags.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+
+                      {study.metric && (
+                        <div className="wv-card-metric">
+                          <strong>{study.metric.value}</strong>
+                          <span>{study.metric.label}</span>
+                        </div>
+                      )}
+
+                      <span className="wv-card-go">
+                        Read full case study <Arrow size={14} />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              )
+            })}
           </div>
 
-          <RevealFade className="mt-10 md:mt-14" delay={0.2}>
-            <Button href="/work" variant="ghost" size="md" showArrow>
-              View all work
-            </Button>
-          </RevealFade>
+          <div className="wv-ws-foot">
+            <Link href="/work" className="wv-btn wv-btn-ghost">
+              View all work <Arrow size={15} />
+            </Link>
+          </div>
         </div>
       </section>
-
-      <WorkCTASection />
     </main>
   )
 }
