@@ -71,7 +71,7 @@ export default async function LabelLandingPage({ params }: LabelPageParams) {
             ) : (
               <InfiniteBlogGrid
                 posts={posts}
-                endMessage="You've reached the end — that's every post under this label."
+                endMessage="You've reached the end. That's every post under this label."
               />
             )}
 

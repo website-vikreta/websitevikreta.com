@@ -73,7 +73,7 @@ export default async function CategoryLandingPage({ params }: CategoryPageParams
             ) : (
               <InfiniteBlogGrid
                 posts={posts}
-                endMessage="You've reached the end — that's every post in this category."
+                endMessage="You've reached the end. That's every post in this category."
               />
             )}
 
