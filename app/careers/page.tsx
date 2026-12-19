@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import '@/app/wv.css'
+import { wvFonts } from '@/components/wv/fonts'
+import { ScrollProgress } from '@/components/wv/ui'
 import { client } from '@/sanity/lib/client'
 import { ALL_OPENINGS_QUERY } from '@/sanity/lib/careers-queries'
 import CareersClient from './CareersClient'
@@ -24,5 +27,10 @@ export const metadata: Metadata = {
 
 export default async function CareersPage() {
   const openings = await client.fetch(ALL_OPENINGS_QUERY)
-  return <CareersClient openings={openings} />
+  return (
+    <div className={`wv wv-shell wv-cr ${wvFonts}`}>
+      <ScrollProgress />
+      <CareersClient openings={openings} />
+    </div>
+  )
 }
