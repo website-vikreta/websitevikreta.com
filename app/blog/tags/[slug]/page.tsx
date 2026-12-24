@@ -71,7 +71,7 @@ export default async function TagLandingPage({ params }: TagPageParams) {
             ) : (
               <InfiniteBlogGrid
                 posts={posts}
-                endMessage="You've reached the end — that's every post with this tag."
+                endMessage="You've reached the end. That's every post with this tag."
               />
             )}
 
