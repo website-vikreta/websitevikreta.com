@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import '@/app/wv.css'
+import '@/components/wv/work-sub/work-sub.css'
+import { wvFonts } from '@/components/wv/fonts'
+import { ScrollProgress } from '@/components/wv/ui'
 import { SITE_URL } from '@/config/site'
 import { CASE_STUDIES, getCaseStudyBySlug } from '@/lib/work-data'
 import { CaseStudyDetailClient } from './CaseStudyDetailClient'
@@ -113,12 +117,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   }
 
   return (
-    <>
+    <div className={`wv wv-shell wv-ws ${wvFonts}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ScrollProgress />
       <CaseStudyDetailClient study={study} />
-    </>
+    </div>
   )
 }

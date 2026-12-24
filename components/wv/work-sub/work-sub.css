@@ -1,0 +1,52 @@
+/* wv: work sub-pages (/work/case-studies, /work/[slug]) */
+.wv-ws{background:var(--canvas)}
+.wv-ws-hero{min-height:0;padding:150px 0 64px}
+.wv-ws-hero:after{content:"";pointer-events:none;background:radial-gradient(circle,#fac8004d,#0000 62%);width:56vw;height:56vw;position:absolute;top:-12vw;right:-18vw}
+.wv-ws-hero .wv-wrap{position:relative;z-index:1}
+.wv-ws-back{display:inline-flex;align-items:center;gap:8px;min-height:42px;margin-bottom:24px;color:var(--muted);font-size:14.5px;font-weight:600;transition:color .2s}
+.wv-ws-back svg{transform:rotate(90deg);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.wv-ws-list{background:var(--surface);border-top:1px solid var(--line);padding:64px 0 96px}
+.wv-ws-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.wv-ws-card{display:flex;flex-direction:column;height:100%;background:var(--canvas);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .25s}
+.wv-ws-card-media{padding:16px 16px 0;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.wv-ws-card-shot{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;background:var(--surface)}
+.wv-ws-card-shot .wv-photo img{transition:transform .85s cubic-bezier(.16,1,.3,1)}
+.wv-ws-card-body{display:flex;flex-direction:column;gap:14px;padding:24px;flex:1}
+.wv-ws-card-body h2{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1}
+.wv-ws-card-body p{color:var(--muted);font-size:15.5px;line-height:1.55}
+.wv-ws-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wv-ws-foot{margin-top:36px}
+.wv-ws-detail-hero{display:grid;grid-template-columns:1fr;gap:40px;align-items:start}
+.wv-ws-detail-logo{height:34px;width:auto;max-width:180px;object-fit:contain;object-position:left center;mix-blend-mode:multiply;margin-bottom:20px;display:block}
+.wv-ws-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
+.wv-ws-detail-metric{display:flex;align-items:baseline;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.wv-ws-detail-metric strong{font-family:var(--display);font-size:clamp(44px,5vw,64px);line-height:1;font-weight:400}
+.wv-ws-detail-metric span{color:var(--muted);font-size:15px}
+.wv-ws-detail-shot{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface-2)}
+.wv-ws-story{background:var(--surface);border-top:1px solid var(--line);padding:72px 0 110px}
+.wv-ws-beats{border-top:1px solid var(--line)}
+.wv-ws-beat{display:grid;grid-template-columns:1fr;gap:12px;padding:32px 0;border-bottom:1px solid var(--line)}
+.wv-ws-beat-n{font-family:var(--display);color:var(--y);font-size:40px;line-height:1}
+.wv-ws-beat h2{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1}
+.wv-ws-beat p{color:var(--muted);font-size:17px;line-height:1.7;max-width:64ch}
+.wv-ws-quote{margin-top:56px;max-width:820px;padding-left:28px;border-left:4px solid var(--y)}
+.wv-ws-quote blockquote{font-size:clamp(22px,2.8vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.015em;color:var(--ink)}
+.wv-ws-quote p{margin-top:14px;color:var(--muted);font-size:14.5px;font-weight:600}
+.wv-ws-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+@media (hover:hover){
+  .wv-ws-back:hover{color:var(--ink)}
+  .wv-ws-back:hover svg{transform:rotate(90deg) translateY(3px)}
+  .wv-ws-card:hover{transform:translateY(-6px);border-color:var(--ink)}
+  .wv-ws-card:hover .wv-ws-card-shot .wv-photo img{transform:scale(1.05)}
+  .wv-ws-card:hover .wv-arrow{transform:rotate(45deg)}
+}
+@media (min-width:720px){
+  .wv-ws-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+}
+@media (min-width:960px){
+  .wv-ws-hero{padding:150px 0 88px}
+  .wv-ws-list{padding:80px 0 130px}
+  .wv-ws-detail-hero{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+  .wv-ws-story{padding:96px 0 140px}
+  .wv-ws-beat{grid-template-columns:80px 1fr 1.6fr;gap:24px;align-items:start;padding:44px 0}
+}

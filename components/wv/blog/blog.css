@@ -1,0 +1,187 @@
+/* wv: blog shell and typography layer across all /blog routes */
+.wv-bl {
+  --color-bg: var(--canvas);
+  --color-surface: var(--surface);
+  --color-bg-muted: var(--surface-2);
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-text-faint: #6e6c66;
+  --color-accent: var(--y);
+  --color-accent-dark: var(--y-2);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-d);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.wv-bl main {
+  position: relative;
+}
+
+.wv-bl main > section > .container,
+.wv-bl main > article > .container:first-child {
+  max-width: 1320px;
+  padding-top: 108px;
+  padding-inline: var(--pad);
+}
+
+@media (min-width: 720px) {
+  .wv-bl main > section > .container,
+  .wv-bl main > article > .container:first-child {
+    padding-top: 128px;
+  }
+}
+
+.wv-bl main > article > .container:last-child {
+  max-width: 1320px;
+  padding-inline: var(--pad);
+}
+
+/* Display typography for blog page headings */
+.wv-bl main h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+  font-size: clamp(38px, 5.4vw, 76px);
+  color: var(--ink);
+}
+
+.wv-bl main article h1 {
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.02;
+}
+
+.wv-bl main h2:not(.wv-bl-keep) {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.wv-bl main article .prose h2,
+.wv-bl main article .prose h3,
+.wv-bl main article .prose h4 {
+  font-family: var(--sans);
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Rounded wv shapes on blog cards, hero carousels, and media */
+.wv-bl main article {
+  border-radius: 22px;
+}
+
+.wv-bl main article img {
+  border-radius: 16px;
+}
+
+.wv-bl .aspect-video {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+/* Pill search input in BlogHeaderBar */
+.wv-bl input[type='search'],
+.wv-bl input[type='text'],
+.wv-bl input[type='email'],
+.wv-bl select {
+  border-radius: 999px;
+  border-color: var(--line-d);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.wv-bl textarea {
+  border-radius: 18px;
+  border-color: var(--line-d);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.wv-bl input[type='search']:focus-visible,
+.wv-bl input[type='text']:focus-visible,
+.wv-bl input[type='email']:focus-visible,
+.wv-bl select:focus-visible,
+.wv-bl textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Featured carousel container */
+.wv-bl [role='group'][aria-label='Featured articles'] > div,
+.wv-bl [role='group'][aria-label='Featured articles'] article {
+  border-radius: 26px;
+  background: var(--surface);
+  border-color: var(--line);
+  overflow: hidden;
+}
+
+.wv-bl [role='group'][aria-label='Featured articles'] article h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+/* Taxonomy index grids (authors, categories, labels, tags) */
+.wv-bl .grid.border-t.border-l {
+  border: 0;
+  gap: 18px;
+}
+
+.wv-bl .grid.border-t.border-l > div {
+  border: 0;
+}
+
+.wv-bl .grid.border-t.border-l > div > a {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, background 0.25s;
+}
+
+@media (hover: hover) {
+  .wv-bl .grid.border-t.border-l > div > a:hover {
+    transform: translateY(-4px);
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+}
+
+/* Author avatars stay circular */
+.wv-bl main .h-16.w-16,
+.wv-bl main .h-24.w-24,
+.wv-bl main .h-28.w-28 {
+  border-radius: 50%;
+  border: 2px solid var(--y);
+}
+
+/* Breadcrumb hover uses gold for contrast on light ground */
+.wv-bl nav[aria-label='Breadcrumb'] a:hover {
+  color: var(--gold);
+}
+
+/* Category badge on post detail */
+.wv-bl main article a[href^='/blog/categories/'].bg-\(--color-accent\),
+.wv-bl main article span.bg-\(--color-accent\) {
+  border-radius: 999px;
+  background: var(--y);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Short bio box on author page */
+.wv-bl main p.border.bg-\(--color-bg-muted\) {
+  border-radius: 20px;
+  border-color: var(--line);
+  background: var(--surface);
+}
