@@ -132,7 +132,6 @@ function Manifesto() {
     <section className="wv-sec wv-manifesto" id="about">
       <div className="wv-wrap wv-manifesto-in">
         <div>
-          <p className="wv-eyebrow is-y">( Who we are )</p>
           <ScrollWords text={MANIFESTO} className="wv-big-p" />
           <Reveal className="wv-manifesto-foot">
             <Link href="/about" className="wv-link">
