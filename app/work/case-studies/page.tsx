@@ -1,4 +1,8 @@
 import type { Metadata } from 'next'
+import '@/app/wv.css'
+import '@/components/wv/work-sub/work-sub.css'
+import { wvFonts } from '@/components/wv/fonts'
+import { ScrollProgress } from '@/components/wv/ui'
 import { SITE_URL } from '@/config/site'
 import { CaseStudiesPageContent } from './CaseStudiesPageContent'
 
@@ -65,12 +69,13 @@ export const metadata: Metadata = {
 
 export default function CaseStudiesPage() {
   return (
-    <>
+    <div className={`wv wv-shell wv-ws ${wvFonts}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ScrollProgress />
       <CaseStudiesPageContent />
-    </>
+    </div>
   )
 }

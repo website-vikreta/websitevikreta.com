@@ -37,8 +37,14 @@ export type Service = {
   faqs: Faq[]
   tools: string[]
   industries: string[]
+  /** Optional richer audience cards for service pages that explain the fit. */
+  audiences?: { name: string; why: string; prompt: string }[]
+  /** Optional aside copy for the process rail. */
+  stepsAside?: string
   reading: string[]
   subServices: SubService[]
+  /** Optional yellow band: services/offers, then the engines or tools behind them. */
+  band?: [string[], string[]]
 }
 
 export type Pillar = {

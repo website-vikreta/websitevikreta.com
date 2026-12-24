@@ -1,6 +1,7 @@
 /* Hero A: Hub, HR, Workflow. wv tokens only. Motion: transform/opacity/clip-path.
    Viewport contract (DESIGN-V3 s1): header + H1 + sub + CTAs + stage fit 100svh at 1280x680, 1440x760, 390x664. */
 .hx-sec{--e:cubic-bezier(.16,1,.3,1);--hh:var(--header-h,72px);position:relative;display:flex;align-items:center;min-height:100svh;padding:calc(var(--hh) + 6px) 0 14px;overflow:hidden;background:var(--canvas)}
+.hx-sec .wv-grid-bg{-webkit-mask-image:none;mask-image:none}
 .hx-sec:after{content:"";position:absolute;pointer-events:none;top:-12vw;right:-18vw;width:56vw;height:56vw;background:radial-gradient(circle,#fac80040,#0000 62%)}
 .hx-in{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;width:100%;height:calc(100svh - var(--hh) - 76px);min-height:480px}
 .hx-copy{min-width:0}

@@ -177,10 +177,33 @@ export const SERVICES: Service[] = [
     usp: 'Clear answers, structured data and entity signals AI can quote.',
     heroSub: 'A visibility baseline, answer-first pages and a citation check you can see.',
     steps: [
-      { title: 'Check', body: 'Run the prompts buyers actually ask across ChatGPT, Perplexity and Google AI. Record who gets cited.' },
-      { title: 'Make it answerable', body: 'Put direct answers, facts and sources on the pages those tools read.' },
-      { title: 'Add structure', body: 'Schema markup and consistent entity details so the business is unambiguous.' },
-      { title: 'Check again', body: 'Re-run the same prompts and report what changed, honestly.' },
+      { title: 'Check', body: 'We run the questions buyers actually ask across ChatGPT, Perplexity and Google AI, and record who gets cited.' },
+      { title: 'Make it answerable', body: 'We add direct answers, real facts and named sources to the pages those engines already read.' },
+      { title: 'Add structure', body: 'Organization, Service and FAQ schema plus consistent entity details, so your business is unambiguous.' },
+      { title: 'Check again', body: 'We re-run the same prompts after the work ships and report what moved, what did not, and why.' },
+    ],
+    stepsAside: 'We start with the prompts buyers actually ask, fix what the answer engines can read, then run the same check again. No promised citations.',
+    audiences: [
+      {
+        name: 'B2B services',
+        why: 'Buyers build a shortlist inside ChatGPT before they open your site. Clear service pages and named proof make you one of the names it gives.',
+        prompt: 'Who does [service] for [industry] teams?',
+      },
+      {
+        name: 'Professional practices',
+        why: 'Clients ask AI for a firm they can trust. Real credentials, clear services and consistent details give the answer something solid to quote.',
+        prompt: 'Which [practice] handles [specialism] near me?',
+      },
+      {
+        name: 'Local services',
+        why: 'People ask which nearby business is reliable, not which one ranks first. Matching name, area and services across your site and profile help AI recommend you.',
+        prompt: 'Who is a reliable [trade] in [area]?',
+      },
+      {
+        name: 'Ecommerce',
+        why: 'Shoppers ask AI what to buy and why. Product facts, comparisons and schema give answer engines a page they can quote, not a catalogue they have to guess at.',
+        prompt: 'Best [product] for [use case]?',
+      },
     ],
     faqs: [
       { q: 'Can you guarantee a ChatGPT citation?', a: 'No. Answer engines choose their own sources. We improve the signals they use and check where you appear.' },
@@ -191,6 +214,10 @@ export const SERVICES: Service[] = [
     tools: ['openai', 'gemini', 'google', 'googlesheets', 'notion'],
     industries: ['B2B services', 'Professional practices', 'Local services', 'Ecommerce'],
     reading: SEO_READING,
+    band: [
+      ['AEO & GEO', 'AI Visibility Check', 'Schema & Entity SEO', 'Answer-First Content', 'Entity Signals'],
+      ['ChatGPT', 'Perplexity', 'Google AI', 'Gemini', 'Bing Copilot'],
+    ],
     subServices: [
       {
         slug: 'ai-visibility-check',

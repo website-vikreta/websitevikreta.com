@@ -1,10 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { AutomationShell, CtaBlock, Faq, HubHero, JsonLd, Reading, stripLinks } from '@/components/wv/automation'
+import { AutomationShell, CtaBlock, ExploreCards, type ExploreCard, type ExploreRow, Faq, HubHero, JsonLd, Reading, stripLinks } from '@/components/wv/automation'
 import { HubDesk } from '@/components/wv/automation/signatures'
-import { CLIENT_LOGOS } from '@/components/wv/data'
+import { CLIENT_LOGOS, SERVICES } from '@/components/wv/data'
 import { Arrow, VelocityMarquee } from '@/components/wv/ui'
-import { BASE, BLOG, BRANCHES, HUB, PILLARS, toolLogos } from '@/content/ai'
+import { BASE, BLOG, BRANCHES, HUB, PILLARS, getBranch, toolLogos } from '@/content/ai'
 import { hubMetadata, hubSchema } from '@/lib/ai-automations-seo'
 import { CASE_STUDIES, WORK_TESTIMONIALS } from '@/lib/work-data'
 import { Explorer, type ExplorerRow } from './Explorer'
@@ -45,6 +45,40 @@ const ROWS: ExplorerRow[] = HUB.problems.map((p) => {
   }
 })
 
+const AI_SERVICE = SERVICES.find((s) => s.id === 'ai')!
+// Matches the "New" tag on Conversational Commerce in the site nav.
+const BRANCH_TAG: Record<string, string> = { 'conversational-commerce': 'New' }
+
+const AI_BAND = BRANCHES.map((b) => b.navLabel)
+const AI_TOOLS = ['Make', 'n8n', 'HubSpot', 'Slack', 'Notion', 'OpenAI', 'Claude', 'Airtable']
+
+const AREA_CARDS: ExploreCard[] = PILLARS.map((p) => {
+  const rows: ExploreRow[] = p.branches.length
+    ? p.branches.flatMap((slug) => {
+        const b = getBranch(slug)
+        return b ? [{ id: b.slug, title: b.navLabel, blurb: b.usp, href: `${BASE}/${b.slug}`, tag: BRANCH_TAG[b.slug] }] : []
+      })
+    : (p.links ?? []).map((l) => ({ id: l.href, title: l.label, blurb: l.blurb, href: l.href }))
+  return {
+    id: p.slug,
+    title: p.name,
+    blurb: p.lead,
+    href: `${BASE}/${p.slug}`,
+    cta: `Explore ${p.name}`,
+    glyph: p.slug,
+    rows,
+  }
+})
+
+function AiBand() {
+  return (
+    <div className="wv-band" role="group" aria-label="Applied AI services and tools">
+      <VelocityMarquee items={AI_BAND} baseVelocity={-4} className="is-band" />
+      <VelocityMarquee items={AI_TOOLS} baseVelocity={3} className="is-band is-outline" />
+    </div>
+  )
+}
+
 function Head({ id, title }: { id: string; title: string | string[] }) {
   return (
     <div className="axh-head">
@@ -60,10 +94,12 @@ export default function Page() {
       <main className="axh wv-ax-glow">
         <HubHero hub={HUB} />
 
-        <div className="wv-wrap axh-logos" aria-label="Clients">
+        <div className="wv-wrap axh-logos wv-hero-foot">
+          <span>Trusted by founders at</span>
           <VelocityMarquee items={CLIENT_LOGOS} baseVelocity={-2} className="is-logos" />
         </div>
 
+        <AiBand />
 
         <section className="axh-sec" aria-labelledby="week-h">
           <div className="wv-wrap">
@@ -76,11 +112,13 @@ export default function Page() {
           <div className="wv-wrap">
             <Head id="services-h" title="Where your week goes" />
             <Explorer rows={ROWS} />
-            <ul className="axpl-ul" aria-label="Browse by area">
-              {PILLARS.map((p) => (
-                <li key={p.slug}><Link href={`${BASE}/${p.slug}`}>{p.name} <Arrow size={14} /></Link></li>
-              ))}
-            </ul>
+            <div className="axh-explore">
+              <div className="axh-explore-head">
+                <h3 className="axh-explore-h">Explore Applied AI</h3>
+                <p className="axh-explore-p">{AI_SERVICE.blurb}</p>
+              </div>
+              <ExploreCards cards={AREA_CARDS} label="Explore Applied AI" />
+            </div>
           </div>
         </section>
 

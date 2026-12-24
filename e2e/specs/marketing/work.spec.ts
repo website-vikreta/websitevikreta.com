@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/test';
 import { PRODUCTION_VIEWPORTS } from '../../helpers/responsive-viewports';
-import { expectAllLinksWork, expectCarouselButtonsMove, expectCleanFullScroll, expectSectionOrder, submitInlineAuditForm } from '../../helpers/page-checks';
+import { expectAllLinksWork, expectCleanFullScroll, expectSectionOrder } from '../../helpers/page-checks';
 
 /**
  * Work pages (/work, /work/case-studies, /work/[slug]): the main things only,
@@ -11,10 +11,9 @@ const WORK_HEADINGS = [
   'Proof over promises.',
   'Case studies',
   'Selected websites',
-  'The Numbers So Far',
+  'The numbers so far',
   'What clients say',
-  'Frequently Asked Questions',
-  'Have a problem like these?',
+  'Frequently asked questions',
 ];
 
 const CASE_STUDIES = [
@@ -48,11 +47,14 @@ test.describe('Work Page: Sections', () => {
     await basePage.navigate('/work');
   });
 
-  test('case studies: all three are linked, and clicking one opens it', async ({ page }) => {
+  test('case studies: filter tabs narrow the list, and clicking a card opens it', async ({ page }) => {
     const section = page.getByRole('region', { name: 'Case Studies' });
     for (const { slug } of CASE_STUDIES) {
       await expect(section.locator(`a[href="/work/${slug}"]`), `No link to /work/${slug}`).toHaveCount(1);
     }
+    await section.getByRole('tab', { name: /AI Automation/ }).click();
+    await expect(section.locator('a[href^="/work/"]').filter({ hasNotText: 'All case studies' })).toHaveCount(1);
+    await section.getByRole('tab', { name: /All/ }).click();
     const link = section.locator(`a[href="/work/${CASE_STUDIES[0].slug}"]`);
     await link.scrollIntoViewIfNeeded();
     await link.click();
@@ -60,19 +62,29 @@ test.describe('Work Page: Sections', () => {
     await expect(page.locator('h1').first()).toBeVisible();
   });
 
-  test('selected websites: every project links out to its live site in a new, safe tab', async ({ page }) => {
-    // SlopeProjectGrid renders the list twice (mobile grid + desktop columns, one CSS-hidden), so count unique hrefs.
-    const links = page.getByRole('region', { name: 'Selected Websites' }).locator('a[href^="http"]');
+  test('selected websites: every project links out safely and switches between Grid and Index', async ({ page }) => {
+    const section = page.getByRole('region', { name: 'Selected Websites' });
+    const links = section.locator('a[href^="http"]');
     const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(new Set(hrefs).size).toBe(6);
     for (const link of await links.all()) {
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', /noopener/);
     }
+    await section.getByRole('button', { name: 'Index' }).click();
+    await expect(section.locator('.wv-wk-index')).toBeVisible();
+    await expect(section.locator('a[href^="http"]')).toHaveCount(6);
   });
 
-  test('testimonials: Next and Previous buttons move the carousel', async ({ page }) => {
-    await expectCarouselButtonsMove(page.getByRole('region', { name: 'Client testimonials' }));
+  test('testimonials: Next and Previous buttons swap the active quote', async ({ page }) => {
+    const section = page.getByRole('region', { name: 'Client testimonials' });
+    await section.scrollIntoViewIfNeeded();
+    const quote = section.locator('blockquote');
+    const first = await quote.textContent();
+    await section.getByRole('button', { name: 'Next testimonial' }).click();
+    await expect(quote).not.toHaveText(first ?? '');
+    await section.getByRole('button', { name: 'Previous testimonial' }).click();
+    await expect(quote).toHaveText(first ?? '');
   });
 
   test('FAQ: clicking a question expands its answer', async ({ page }) => {
@@ -82,12 +94,6 @@ test.describe('Work Page: Sections', () => {
     await question.click();
     await expect(question).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('region', { name: 'How long does a typical project take?' })).toBeVisible();
-  });
-
-  test('"Book a Free Call" form submits with the fake test identity (mocked email)', { tag: '@forms' }, async ({ page }) => {
-    const form = page.locator('#work-cta');
-    await form.scrollIntoViewIfNeeded();
-    await submitInlineAuditForm(page, form);
   });
 });
 

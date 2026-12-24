@@ -9,6 +9,10 @@ export type Pillar = {
   lead: string
   answerQ: string
   answer: string
+  /** Big scroll statement and the three problems under it. */
+  friction: { statement: string; items: { t: string; d: string }[] }
+  /** Two marquee rows: child-page highlights, then the tools behind them. */
+  band: [string[], string[]]
   /** Branch slugs, in display order. Empty for pillars that route outside the section. */
   branches: string[]
   /** Pages outside /services/ai that this pillar routes to. */
@@ -29,6 +33,18 @@ export const PILLARS: Pillar[] = [
     answerQ: 'What is conversational AI for business?',
     answer:
       'Conversational AI is software that talks with your customers by voice or text. It answers calls, replies on WhatsApp and web chat, qualifies leads, books appointments and helps people buy. It runs on your own scripts, tools and rules. A person can step in at any point. We build and run it for you.',
+    friction: {
+      statement: 'Customers call and message when they are ready to buy. If nobody answers, or the chat cannot finish the sale, they move on.',
+      items: [
+        { t: 'Calls go unanswered.', d: 'A missed call after hours or during a rush becomes a booking for someone else.' },
+        { t: 'Replies land too late.', d: 'A WhatsApp lead waits hours for an answer, then buys from whoever replied first.' },
+        { t: 'The chat cannot sell.', d: 'Shoppers ask about a product, then have to leave the conversation to find the cart and pay.' },
+      ],
+    },
+    band: [
+      ['Voice Agents', 'WhatsApp & Chat', 'Conversational Commerce', 'AI Receptionist', 'Chat Checkout'],
+      ['Twilio', 'WhatsApp API', 'HubSpot', 'OpenAI', 'ElevenLabs', 'Shopify', 'Stripe', 'Make'],
+    ],
     branches: ['ai-voice-agents', 'whatsapp-automation', 'conversational-commerce'],
     reading: ['/blog/ai-and-automation/ai-automation-connecting-tools', '/blog/business-growth/ai-automation-roi', '/blog/educational/ai-chatbot-cost-india'],
     faqs: [
@@ -49,6 +65,18 @@ export const PILLARS: Pillar[] = [
     answerQ: 'What is business operations automation?',
     answer:
       'Operations automation connects your apps so routine work moves without hand-offs. A new lead reaches your CRM, an offer letter is drafted, a proposal is assembled, an invoice goes out and a late one gets a reminder. A person approves what matters. We design, build and maintain it.',
+    friction: {
+      statement: 'The work gets done, but only when someone remembers to do it. Every manual hand-off slows the sale, the hire and the payment.',
+      items: [
+        { t: 'The hand-offs are manual.', d: 'A lead, a signed form or a paid invoice moves to the next tool only when someone copies it across.' },
+        { t: 'Hiring waits on admin.', d: 'Offer letters, onboarding and follow-ups sit in an inbox while the candidate waits.' },
+        { t: 'Proposals and invoices slip.', d: 'A proposal waits for a quiet afternoon. A late invoice waits for someone to chase it.' },
+      ],
+    },
+    band: [
+      ['Workflow Automation', 'HR Automation', 'Proposal Automation', 'Finance Automation', 'Offer Letters', 'Invoices'],
+      ['Make', 'n8n', 'HubSpot', 'Notion', 'Slack', 'Airtable', 'QuickBooks', 'Xero'],
+    ],
     branches: ['workflow-automation', 'hr-automation', 'proposal-automation', 'finance-automation'],
     reading: [
       '/blog/ai-and-automation/ai-automation-connecting-tools',
@@ -73,6 +101,18 @@ export const PILLARS: Pillar[] = [
     answerQ: 'What is AI content and ad production?',
     answer:
       'AI content production uses AI for the slow parts of content: research, first drafts, resizing for each channel, scheduling and video ad variants. A person sets the idea, checks the facts and approves the voice. You publish and test more with less time per piece. AI presenters are always disclosed.',
+    friction: {
+      statement: 'Content only works when it ships often enough to learn from. If every post starts from scratch, the calendar stalls and the ads never get tested.',
+      items: [
+        { t: 'Publishing depends on spare time.', d: 'The blog and social calendar stop as soon as client work gets busy.' },
+        { t: 'Every post starts from zero.', d: 'One idea becomes a blog, five posts and three cuts, each made by hand for a different channel.' },
+        { t: 'Ad testing is too slow.', d: 'By the time one UGC-style ad is shot and edited, the hook or the offer has moved on.' },
+      ],
+    },
+    band: [
+      ['Content Automation', 'AI UGC Ads', 'SEO Blogs', 'Social Posts', 'Newsletters', 'Spokesperson Videos', 'Ad Variants'],
+      ['WordPress', 'LinkedIn', 'Instagram', 'Mailchimp', 'Canva', 'Meta', 'TikTok', 'ElevenLabs'],
+    ],
     branches: ['content-automation', 'ai-ugc-ads'],
     reading: [
       '/blog/educational/google-ai-search-optimization-guide',
@@ -97,6 +137,18 @@ export const PILLARS: Pillar[] = [
     answerQ: 'What is AI search visibility?',
     answer:
       'AI search visibility is how often answer engines like ChatGPT, Perplexity and Google AI Overviews cite your business when someone asks about your category. It is also called answer engine optimization (AEO) and generative engine optimization (GEO). It depends on clear answers, structured data, entity signals and a site crawlers can read.',
+    friction: {
+      statement: 'Buyers ask AI before they search. If your site is hard to read or hard to quote, the answer names someone else.',
+      items: [
+        { t: 'AI answers skip you.', d: 'A buyer asks ChatGPT or Google AI about your category and gets names that are not yours.' },
+        { t: 'Your pages are hard to quote.', d: 'The answer is buried in preamble, with no clear section, schema or source for an engine to cite.' },
+        { t: 'Citations are invisible.', d: 'Rankings do not show which pages earn citations, so every change is a guess.' },
+      ],
+    },
+    band: [
+      ['SEO & GEO Foundations', 'Content Systems', 'Local Search', 'Answer-First Content', 'Schema & Entities'],
+      ['ChatGPT', 'Perplexity', 'Google AI Overviews', 'Bing Copilot', 'Gemini', 'Entity SEO'],
+    ],
     branches: [],
     links: [
       {

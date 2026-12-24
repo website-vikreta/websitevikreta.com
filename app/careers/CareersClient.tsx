@@ -1,10 +1,9 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import { RevealText, RevealFade } from '@/components/ui/Reveal'
-import SkillsPills from '@/components/ui/SkillsPills'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { Arrow, KineticTitle, Magnetic, Reveal, Star } from '@/components/wv/ui'
 
 interface Opening {
   _id: string
@@ -24,13 +23,16 @@ interface Props {
   openings: Opening[]
 }
 
-const FLAG_STYLES: Record<string, string> = {
-  New: 'bg-(--color-accent) text-(--color-text)',
-  'Hiring Urgently': 'bg-[#FF4444] text-white',
-}
-
 const ALL_FILTER = 'All'
 const ACTIVE_FILTER = 'Active Roles'
+const MAX_VISIBLE_SKILLS = 4
+
+const HOW_WE_WORK = [
+  { t: 'Real client work', d: 'Ship websites, products and automations that real businesses actually use.' },
+  { t: 'Hybrid or remote', d: 'Flexible setups out of Pune or wherever you do your best work.' },
+  { t: 'Direct feedback', d: 'A small team and weekly sprints, with no layers of approval in the way.' },
+  { t: 'AI-first habits', d: 'Build hands-on experience across modern design, dev and automation tools.' },
+]
 
 // Older Sanity docs pre-date the array migration and still store `flag` as a plain string.
 function flagsOf(flag: Opening['flag']): string[] {
@@ -38,146 +40,186 @@ function flagsOf(flag: Opening['flag']): string[] {
   return Array.isArray(flag) ? flag : [flag]
 }
 
-// A closed role can't be "Hiring Urgently" — drop that flag once isActive is false.
+// A closed role cannot be "Hiring Urgently", so drop that flag once isActive is false.
 function visibleFlagsOf(opening: Opening): string[] {
   const flags = flagsOf(opening.flag)
-  return opening.isActive ? flags : flags.filter(f => f !== 'Hiring Urgently')
+  return opening.isActive ? flags : flags.filter((f) => f !== 'Hiring Urgently')
 }
 
 export default function CareersClient({ openings }: Props) {
+  const heroRef = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.25])
+  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60])
+
   const filters = useMemo(() => {
-    const flags = Array.from(new Set(openings.flatMap(o => flagsOf(o.flag))))
-    const hasClosedRoles = openings.some(o => !o.isActive)
+    const flags = Array.from(new Set(openings.flatMap((o) => flagsOf(o.flag))))
+    const hasClosedRoles = openings.some((o) => !o.isActive)
     return [...(hasClosedRoles ? [ACTIVE_FILTER] : []), ...flags, ALL_FILTER]
   }, [openings])
 
-  const [activeFilter, setActiveFilter] = useState(filters.includes(ACTIVE_FILTER) ? ACTIVE_FILTER : ALL_FILTER)
+  const [activeFilter, setActiveFilter] = useState(
+    filters.includes(ACTIVE_FILTER) ? ACTIVE_FILTER : ALL_FILTER,
+  )
 
   const filteredOpenings = useMemo(() => {
     if (activeFilter === ALL_FILTER) return openings
-    if (activeFilter === ACTIVE_FILTER) return openings.filter(o => o.isActive)
-    return openings.filter(o => visibleFlagsOf(o).includes(activeFilter))
+    if (activeFilter === ACTIVE_FILTER) return openings.filter((o) => o.isActive)
+    return openings.filter((o) => visibleFlagsOf(o).includes(activeFilter))
   }, [openings, activeFilter])
 
   return (
-    <>
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <div className="container pt-32 pb-8 md:pb-16 md:pt-40">
-          <RevealText
-            as="h1"
-            className="text-h2 font-bold tracking-tight text-(--color-text)"
-          >
-            Careers
-          </RevealText>
-        </div>
+    <main>
+      <section className="wv-page wv-cr-hero" ref={heroRef} aria-label="Careers hero">
+        <div className="wv-grid-bg" aria-hidden />
+        <motion.div className="wv-wrap" style={{ opacity, y }}>
+          <nav className="wv-crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden>/</span>
+            <span>Careers</span>
+          </nav>
+          <h1 className="wv-h1 wv-page-h1">
+            <KineticTitle as="span" lines={['Build things', 'that ship.']} accent={1} delay={0.1} />
+          </h1>
+          <Reveal delay={0.45}>
+            <p className="wv-page-lead">
+              Join Website Vikreta in Pune or remotely. We design, build and automate websites, products and AI systems for businesses around the world.
+            </p>
+            <div className="wv-cta-row">
+              <Magnetic>
+                <Link href="#openings" className="wv-btn wv-btn-y">
+                  See open roles <Arrow size={15} />
+                </Link>
+              </Magnetic>
+              <Link href="/about" className="wv-btn wv-btn-ghost">
+                Meet the team
+              </Link>
+            </div>
+          </Reveal>
+        </motion.div>
       </section>
 
-      {/* ── Openings listing ─────────────────────────────────────────────── */}
-      <section id="openings" className="pb-16 md:pb-20">
-        <div className="container">
-          <div className="mb-10 md:mb-14 max-w-2xl">
-            <RevealText
-              as="h2"
-              className="text-h3 font-bold tracking-tight text-(--color-text)"
-            >
-              Open Roles
-            </RevealText>
-            <RevealFade className="mt-4" delay={0.1}>
-              <p className="text-body-lg text-(--color-text-muted) leading-relaxed">
-                All roles are flexible and available in hybrid and remote formats.
-              </p>
-            </RevealFade>
+      <section id="openings" className="wv-sec wv-cr-roles" aria-label="Open roles">
+        <div className="wv-wrap">
+          <div className="wv-sec-head">
+            <KineticTitle lines={['Open', 'roles']} accent={1} className="wv-h2" />
+            <Reveal className="wv-sec-aside">
+              <p>All roles are flexible and available in hybrid and remote formats.</p>
+            </Reveal>
           </div>
 
           {filters.length > 1 && (
-            <RevealFade className="mb-8 md:mb-10" delay={0.15}>
-              <div role="group" aria-label="Filter openings" className="flex flex-wrap gap-2">
-                {filters.map(filter => {
-                  const isActive = filter === activeFilter
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveFilter(filter)}
-                      className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-text) ${
-                        isActive
-                          ? 'border-(--color-text) bg-(--color-text) text-(--color-bg)'
-                          : 'border-(--color-border) text-(--color-text-muted) hover:border-(--color-text)'
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                  )
-                })}
-              </div>
-            </RevealFade>
+            <div role="group" aria-label="Filter openings" className="wv-cr-filters">
+              {filters.map((filter) => {
+                const isActive = filter === activeFilter
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveFilter(filter)}
+                    className="wv-cr-tab"
+                  >
+                    {filter}
+                  </button>
+                )
+              })}
+            </div>
           )}
 
           {filteredOpenings.length === 0 ? (
-            <p className="text-base text-(--color-text-muted)">No openings in this category right now.</p>
+            <p className="wv-cr-empty">No openings in this category right now.</p>
           ) : (
-          <div className="grid grid-cols-1 border-t border-l border-(--color-border) md:grid-cols-2 lg:grid-cols-3">
-            {filteredOpenings.map((opening, i) => {
-              const openingFlags = visibleFlagsOf(opening)
-              return (
-              <RevealFade key={opening.slug} delay={(i % 3) * 0.08} className="border-r border-b border-(--color-border)">
-                <Link
-                  href={`/careers/${opening.slug}`}
-                  className="group relative flex h-full flex-col gap-5 bg-(--color-surface) p-6 transition-colors duration-300 ease-out hover:bg-(--color-bg-muted) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-text) md:p-8"
-                >
-                  {openingFlags.length > 0 && (
-                    <div className="absolute top-0 right-0 flex">
-                      {openingFlags.map(f => (
-                        <span
-                          key={f}
-                          className={`px-3 py-1 text-xs font-medium uppercase tracking-wide ${FLAG_STYLES[f] ?? 'bg-(--color-accent) text-(--color-text)'}`}
-                        >
-                          {f}
+            <div className="wv-cr-grid">
+              {filteredOpenings.map((opening, i) => {
+                const openingFlags = visibleFlagsOf(opening)
+                const shownSkills = opening.skills.slice(0, MAX_VISIBLE_SKILLS)
+                const extraSkills = Math.max(0, opening.skills.length - MAX_VISIBLE_SKILLS)
+                return (
+                  <Reveal key={opening.slug} delay={(i % 3) * 0.06}>
+                    <Link
+                      href={`/careers/${opening.slug}`}
+                      className={`wv-cr-card${opening.isActive ? '' : ' is-closed'}`}
+                    >
+                      <div className="wv-cr-top">
+                        <span className="wv-cr-meta">
+                          {opening.type} · {opening.positions}{' '}
+                          {opening.positions === 1 ? 'opening' : 'openings'}
+                          {!opening.isActive && ' · Closed'}
                         </span>
-                      ))}
-                    </div>
-                  )}
+                        {openingFlags.length > 0 && (
+                          <div className="wv-cr-flags">
+                            {openingFlags.map((f) => (
+                              <span
+                                key={f}
+                                className={`wv-chip${f === 'Hiring Urgently' ? ' is-urgent' : ''}`}
+                              >
+                                {f}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
 
-                  <span className="text-sm text-(--color-text-muted)">
-                    {opening.type} · {opening.positions} {opening.positions === 1 ? 'opening' : 'openings'}
-                    {!opening.isActive && ' · Not hiring right now'}
-                  </span>
+                      <h3>{opening.title}</h3>
+                      <p className="wv-cr-desc">{opening.shortDescription}</p>
 
-                  <h3 className="text-2xl font-bold leading-snug tracking-tight text-(--color-text)">
-                    {opening.title}
-                  </h3>
+                      {shownSkills.length > 0 && (
+                        <div className="wv-card-tags wv-cr-skills">
+                          {shownSkills.map((skill) => (
+                            <span key={skill}>{skill}</span>
+                          ))}
+                          {extraSkills > 0 && <span className="is-more">+{extraSkills}</span>}
+                        </div>
+                      )}
 
-                  <p className="text-base text-(--color-text-muted) leading-relaxed line-clamp-3">
-                    {opening.shortDescription}
-                  </p>
-
-                  {opening.skills.length > 0 && <SkillsPills skills={opening.skills} />}
-
-                  <div className="mt-auto flex items-center justify-between pt-2">
-                    <span className="text-sm text-(--color-text-muted)">₹{opening.stipend}</span>
-                    <span className="inline-flex items-center gap-1.5 text-base font-medium text-(--color-text)">
-                      <span className="relative">
-                        View &amp; Apply
-                        <span className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-(--color-text) transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100" />
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        strokeWidth={1.75}
-                        className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </Link>
-              </RevealFade>
-              )
-            })}
-          </div>
+                      <div className="wv-cr-foot">
+                        <span className="wv-cr-pay">
+                          ₹{opening.stipend}
+                          <small>per month</small>
+                        </span>
+                        <span className="wv-cr-go">
+                          <span>View &amp; Apply</span>
+                          <span className="wv-cr-go-ic" aria-hidden>
+                            <Arrow size={16} />
+                          </span>
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
+                )
+              })}
+            </div>
           )}
         </div>
       </section>
-    </>
+
+      <section className="wv-sec wv-cr-why" aria-label="Working with us">
+        <div className="wv-wrap">
+          <div className="wv-sec-head">
+            <KineticTitle lines={['How it', 'works here']} accent={1} className="wv-h2" />
+            <Reveal className="wv-sec-aside">
+              <p>Simple setup, real responsibility from week one.</p>
+              <Link href="/work" className="wv-link">
+                See the work <Arrow size={14} />
+              </Link>
+            </Reveal>
+          </div>
+          <div className="wv-ab-cards">
+            {HOW_WE_WORK.map((item, i) => (
+              <Reveal key={item.t} delay={0.05 * i} className="wv-ab-card">
+                <Star />
+                <h3>{item.t}</h3>
+                <p>{item.d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   )
 }

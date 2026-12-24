@@ -131,7 +131,7 @@ export default async function AuthorLandingPage({ params }: AuthorPageParams) {
                   <InfiniteBlogGrid
                     posts={posts}
                     gridClassName="sm:grid-cols-2"
-                    endMessage="You've reached the end — that's every article from this author."
+                    endMessage="You've reached the end. That's every article from this author."
                   />
                 )}
 

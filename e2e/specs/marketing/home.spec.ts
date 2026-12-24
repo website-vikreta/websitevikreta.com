@@ -32,7 +32,7 @@ const SERVICE_HREFS = [
   '/services/digital-marketing',
 ];
 
-const OVERFLOW_WIDTHS = [320, 768, 1440];
+const OVERFLOW_WIDTHS = [320, 390, 768, 1024, 1440];
 
 test.describe('Landing Page: Structure & Health', { tag: '@critical' }, () => {
   test('every section heading renders, in the designed top-to-bottom order', async ({ page, homePage }) => {
@@ -150,4 +150,128 @@ test.describe('Landing Page: Responsive', () => {
       await homePage.verifyNoHorizontalOverflow();
     });
   }
+
+  for (const width of [320, 390]) {
+    test(`tap targets are at least 42px at ${width}px`, async ({ page, homePage }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await homePage.goto();
+      // The Upwork badge scales in on a delay; measure it after the hero settles.
+      await page.waitForFunction(() => {
+        const badge = document.querySelector('.wv-hero-tag.is-b');
+        return !!badge && badge.getBoundingClientRect().height >= 42;
+      });
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll('a[href], button')]
+          .filter((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && r.height < 42;
+          })
+          .map((el) => `${el.tagName.toLowerCase()}: ${(el.textContent || '').trim().slice(0, 30)}`)
+      );
+      expect(small, `Targets under 42px: ${small.join(', ')}`).toEqual([]);
+    });
+  }
+
+  test('section headings stay horizontal at 320px', async ({ page, homePage }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await homePage.goto();
+    for (const id of ['services', 'work']) {
+      const words = await page.locator(`#${id} .wv-kt-word`).evaluateAll((els) =>
+        els.map((el) => ({
+          text: (el.textContent || '').trim(),
+          height: el.getBoundingClientRect().height,
+          fontSize: parseFloat(getComputedStyle(el).fontSize),
+        }))
+      );
+      expect(words.length).toBeGreaterThan(0);
+      for (const word of words) {
+        expect(word.height, `"${word.text}" is stacked vertically`).toBeLessThan(word.fontSize * 1.6);
+      }
+      await expect(page.locator(`#${id} .wv-sec-aside`)).toHaveCSS('text-align', 'start');
+    }
+  });
+
+  test('featured projects: CTA aligns with the aside and every card uses a real project visual', async ({ page, homePage }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await homePage.goto();
+      await page.evaluate(() => {
+        const section = document.querySelector('#work') as HTMLElement;
+        window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - 40);
+      });
+      await page.waitForTimeout(800);
+
+      const boxes = await page.evaluate(() => {
+        const paragraph = document.querySelector('#work .wv-sec-aside p')!.getBoundingClientRect();
+        const link = document.querySelector('#work .wv-sec-aside .wv-link')!.getBoundingClientRect();
+        return {
+          paragraph: { x: paragraph.x, right: paragraph.right, bottom: paragraph.bottom },
+          link: { x: link.x, right: link.right, top: link.top },
+        };
+      });
+      if (width < 960) {
+        expect(boxes.link.top).toBeGreaterThanOrEqual(boxes.paragraph.bottom - 1);
+        expect(Math.abs(boxes.link.x - boxes.paragraph.x)).toBeLessThanOrEqual(1);
+      } else {
+        expect(Math.abs(boxes.link.right - boxes.paragraph.right)).toBeLessThanOrEqual(1);
+      }
+
+      const work = homePage.featuredWork;
+      await expect(work.locator('.wv-card-link')).toHaveCount(4);
+      await expect(work.locator('.wv-card-shot, .wv-card-type')).toHaveCount(4);
+
+      const shots = work.locator('.wv-card-shot img');
+      await expect(shots).toHaveCount(3);
+      const sources = await shots.evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src') ?? ''));
+      expect(sources.every((src) => src.includes('.webp'))).toBe(true);
+      const alts = await shots.evaluateAll((imgs) => imgs.map((img) => img.getAttribute('alt')?.trim() ?? ''));
+      expect(alts.every((alt) => alt.length > 10)).toBe(true);
+      await expect(work.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
+
+      const frames = await work.locator('.wv-card-shot, .wv-card-type').evaluateAll((els) =>
+        els.map((el) => {
+          const box = el.getBoundingClientRect();
+          return { radius: getComputedStyle(el).borderRadius, ratio: box.width / box.height };
+        })
+      );
+      expect(new Set(frames.map((frame) => frame.radius)).size).toBe(1);
+      for (const frame of frames) {
+        expect(Math.abs(frame.ratio - 16 / 9)).toBeLessThan(0.02);
+      }
+    }
+  });
+
+  test('process pins and flows horizontally on mobile', async ({ page, homePage }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await homePage.goto();
+    const section = page.locator('#process');
+    const track = section.locator('.wv-process-track');
+    await expect(section).toHaveClass(/is-pinned/, { timeout: 8000 });
+    await page.waitForTimeout(300);
+
+    const sectionHeight = await section.evaluate((el) => el.getBoundingClientRect().height);
+    expect(sectionHeight).toBeGreaterThan(844 * 3.5);
+
+    const startLeft = await track.evaluate((el) => el.getBoundingClientRect().left);
+    await page.evaluate(() => {
+      const el = document.querySelector('#process') as HTMLElement;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, top + (el.getBoundingClientRect().height - window.innerHeight) * 0.5);
+    });
+    await page.waitForTimeout(350);
+    const midLeft = await track.evaluate((el) => el.getBoundingClientRect().left);
+    expect(midLeft).toBeLessThan(startLeft - 100);
+
+    await page.evaluate(() => {
+      const el = document.querySelector('#process') as HTMLElement;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + (el.getBoundingClientRect().height - window.innerHeight) * 0.95);
+    });
+    await page.waitForTimeout(350);
+    const image = await section.locator('.wv-step.is-img').boundingBox();
+    expect(image).not.toBeNull();
+    expect(image!.x).toBeGreaterThanOrEqual(-1);
+    expect(image!.x + image!.width).toBeLessThanOrEqual(391);
+  });
 });

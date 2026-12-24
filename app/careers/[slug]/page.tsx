@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import '@/app/wv.css'
+import { wvFonts } from '@/components/wv/fonts'
+import { ScrollProgress } from '@/components/wv/ui'
 import { client } from '@/sanity/lib/client'
 import { ALL_OPENINGS_QUERY, OPENING_BY_SLUG_QUERY } from '@/sanity/lib/careers-queries'
 import CareerDetailClient from './CareerDetailClient'
@@ -33,5 +36,10 @@ export default async function CareerDetailPage({ params }: { params: Promise<{ s
   const { slug } = await params
   const opening = await client.fetch(OPENING_BY_SLUG_QUERY, { slug })
   if (!opening) notFound()
-  return <CareerDetailClient opening={opening} />
+  return (
+    <div className={`wv wv-shell wv-cr ${wvFonts}`}>
+      <ScrollProgress />
+      <CareerDetailClient opening={opening} />
+    </div>
+  )
 }
