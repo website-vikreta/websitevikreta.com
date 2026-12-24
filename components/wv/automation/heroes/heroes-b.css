@@ -1,5 +1,6 @@
 /* Heroes B: Voice, WhatsApp, Finance. Tokens only. */
 .hb-hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:calc(var(--header-h,72px) + 8px) 0 16px}
+.hb-hero .wv-grid-bg{-webkit-mask-image:none;mask-image:none}
 .hb-in{position:relative;z-index:1;display:grid;gap:20px;width:100%;align-items:center}
 .hb-copy .wv-h1{margin-top:0}
 .hb-stage{position:relative;height:min(330px,calc(100svh - var(--header-h,72px) - 330px));min-height:250px;width:100%;max-width:640px;margin:0 auto}

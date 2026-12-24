@@ -1399,3 +1399,28 @@ _None logged yet._
 - Where: `components/wv/Turnstile.tsx` (widget + `verify()`), `app/api/captcha/verify/route.ts` (server siteverify), `components/wv/automation/LeadForm.tsx`, `components/ui/AuditForm.tsx`, `app/globals.css` (`.wv-turnstile*` styles).
 - Env: `NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY` (browser) + `CLOUDFLARE_TURNSTILE_SECRET_KEY` (server-only). Widget dashboard mode must be Managed; `execution: 'execute'` and the placeholder gate are set in code.
 - Date: 2026-11-25
+
+### [Responsive] — wv mobile/tablet pass stops before 960px
+- Rule: `app/wv.css` mobile styles live under `@media (max-width:959px)`; tablet-only layout tweaks under `@media (min-width:720px) and (max-width:959px)`. Nothing in those blocks changes the >=960px desktop layout. On phones, the header logo, `.wv-link`, hero Upwork badge, quote dots, footer links, CTA meta and Ask-AI pills get >=44px hit areas; `.wv-hero-spin` moves to `top:32%` to clear the badge at 320px; stats use `clamp(38px,10vw,52px)` with full-width labels. Between 720-959px, service rows become a 4-column grid (number / title / description / image+arrow), cutting a 768px row from ~576px to ~292px.
+- Rule: `.wv-sec-head` is one column below 960px, with `.wv-sec-aside` left-aligned; the two-column `1fr auto` / right-aligned aside layout belongs only inside `@media (min-width:960px)`. A later duplicate block had forced the desktop grid at every width, squeezing "What we build" / "Featured projects" into one letter per line at 320/390.
+- Rule: the homepage `Process()` pins and drives the track horizontally at every width once mounted. Below 960px the process header is one column, cards are `78vw` (`82vw` for the image), the section is `400vh` (`350vh` at 720-959px), and the track end gap is 16px; >=960px keeps `300vh`, 380px cards / 520px image and the 48px gap. `mounted` comes from `useDesktop('(min-width:0px)')` so SSR/first render stay unpinned; reduced motion keeps the vertical stack. The final image must stay fully inside the viewport at 320/390.
+- Rule: `.wv-mq.is-logos img{max-height:38px;width:auto}` is global — the tallest client mark (44px) used to spill past the 38px marquee band; `width:auto` keeps Next's aspect-ratio warning quiet.
+- Where: `app/wv.css` (`/* wv: mobile responsiveness */`, process block), `components/wv/Home.tsx` (`Process()`), `e2e/specs/marketing/home.spec.ts`.
+- Why: home at 320/390/768 had no page overflow but had 20-27px tap targets, a hero badge/spinner overlap at 320px, full-width stacked service images on tablet, vertically stacked section headings on phones, and a process section that fell back to a plain vertical stack instead of the desktop scroll flow.
+- Date: 2026-11-29
+
+### [Component] — featured project cards share one framed visual
+- Rule: every `#work` card media is a 16:9 frame (14px radius, 1px `--line`, flat `--surface-2` ground). Use a real client WebP screenshot in `.wv-card-shot`; when no honest screenshot exists, use the typographic `.wv-card-type` panel in the same frame. Never stock photography in this section.
+- Rule: `#work .wv-sec-aside` is a flex column. Below 960px the "All case studies" link sits left under the paragraph; at >=960px it aligns right with the paragraph's right edge. `.wv-card-metric` follows the tags at a 14px gap (`flex-wrap:wrap` so the label drops under the number at 320px), and `.wv-card-go` takes the leftover height with `margin-top:auto`. Desktop card min-height is 460px, not 560px.
+- Where: `components/wv/Home.tsx` (`WorkCard`), `components/wv/data.ts` (`WORK`), `app/wv.css`, `e2e/specs/marketing/home.spec.ts`.
+- Date: 2026-12-01
+
+### [Component] — AI explore cards and related cards share one card language
+- Rule: hub/pillar "starting point" cards and branch/product "Pairs well with"/"Keep exploring" cards all use `.wv-xcs`/`.wv-xc*` from `explore.css`: 26px surface card, ink corner blob, 50px tile, `01` number, Anton title, muted blurb, ghost CTA. `ExploreCards` renders child product rows; `RelatedCards` renders a whole-card link with the persona avatar in `is-persona` tile. Hover flips to ink/yellow (tile + CTA + blob). AEO & GEO uses the same hover only via `data-service="aeo-geo"` because its sections are "What we do"/"More under AEO & GEO".
+- Where: `components/wv/automation/{ExploreCards,RelatedCards}.tsx`, `explore.css`, `Blocks.tsx`, `app/services/digital-marketing/marketing.css`.
+- Date: 2026-12-07
+
+### [Component] - AEO & GEO service page: own hero board, web process rail, audience cards
+- Rule: service hero art uses `.mk-hero-stage`, never `.mk-stage`. `.mk-stage` is the individual animated flow step in `FlowScenes` and carries `opacity:0`, so sharing the name hid the whole hero. The AEO page renders its own `AeoHeroArt` (buyer prompt -> ChatGPT/Perplexity/Google AI -> cited answer -> five signals) with a yellow offset frame at >=1080px. `.mk-rail-steps` reuses the global `.wv-step` card and the web leaf-page `.cw-dim` rail mechanics; `.mk-aud-grid` is 1/2/4 columns at 0/760/1100px and keeps the "Prompt we check" line pinned to the card bottom. `.mk-card-note` is the ink/yellow third card that states what AEO does not promise.
+- Where: `components/wv/marketing/{AeoHeroArt,AeoProcess,HeroArt}.tsx`, `app/services/digital-marketing/[service]/page.tsx`, `app/services/digital-marketing/marketing.css`, `content/marketing/{services,types}.ts`, `components/wv/data.ts`.
+- Date: 2026-12-08

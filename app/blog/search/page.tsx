@@ -51,7 +51,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const filtered = hasActiveFilters(params)
 
   const base = params.query ? `Search results for “${params.query}”` : 'Search the Blog'
-  const paged = params.page > 1 ? `${base} — Page ${params.page}` : base
+  const paged = params.page > 1 ? `${base} (Page ${params.page})` : base
 
   return {
     title: `${paged} | Website Vikreta`,

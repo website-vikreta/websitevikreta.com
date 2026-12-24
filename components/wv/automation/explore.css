@@ -1,0 +1,56 @@
+/* wv: Applied AI service cards (.wv-xc-*) — the group-card pattern from /services/web-development, wv tokens only. */
+.wv-xcs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.wv-xcs>li{display:flex;min-width:0}
+@media (min-width:720px){
+  .wv-xcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wv-xcs.is-1{grid-template-columns:minmax(0,1fr)}
+  .wv-xcs.is-1 .wv-xc{max-width:560px}
+}
+@media (min-width:960px){.wv-xcs.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1180px){.wv-xcs.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.wv-xc{position:relative;overflow:hidden;display:flex;flex-direction:column;width:100%;padding:26px;border:1px solid var(--line);border-radius:26px;background:var(--surface);transition:background-color .35s,color .35s,border-color .35s,transform .35s var(--e)}
+.wv-xc::after{content:"";position:absolute;top:-48px;right:-48px;width:128px;height:128px;border-radius:50%;background:var(--ink);pointer-events:none;transition:background-color .35s}
+.wv-xc-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.wv-xc-tile{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:10px 10px 10px 21px;background:var(--ink);transition:background-color .35s}
+.wv-xc-tile svg{width:23px;height:23px;fill:none;stroke:var(--y);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.wv-xc-tile.is-persona{padding:3px;overflow:hidden}
+.wv-xc-tile.is-persona .wv-ax-av{border-color:var(--y);transition:border-color .35s}
+.wv-xc-n{font-size:13px;font-weight:600;color:var(--muted);transition:color .35s}
+.wv-xc-h{position:relative;z-index:1;margin-top:26px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3vw,44px);line-height:.98;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
+.wv-xcs.is-4 .wv-xc-h{font-size:clamp(26px,2.4vw,36px)}
+.wv-xc-h .wv-chip{margin-left:8px;vertical-align:middle}
+.wv-xc-d{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--muted);transition:color .35s;text-wrap:pretty}
+.wv-xc-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-top:12px;font-size:13.5px;line-height:1.4;color:var(--muted);transition:color .35s}
+.wv-xc-stat b{font-size:17px;font-weight:600;color:var(--ink);transition:color .35s}
+.wv-xc-rows{flex:1;margin-top:22px;border-top:1px solid var(--line);transition:border-color .35s}
+.wv-xc-rows li{border-bottom:1px solid var(--line);transition:border-color .35s}
+.wv-xc-rows a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.wv-xc-rows b{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:16.5px;font-weight:600;line-height:1.3}
+.wv-xc-rows b .wv-chip{font-style:normal}
+.wv-xc-rows small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted);transition:color .35s}
+.wv-xc-rows .wv-arrow{transition:transform .3s var(--e)}
+.wv-xc-fill{flex:1}
+.wv-xc .wv-xc-btn{justify-content:center;width:100%;margin-top:24px;padding-inline:14px;line-height:1.2;text-align:center;position:relative;z-index:1}
+.wv-xc-btn>span{min-width:0;text-wrap:balance}
+.wv-xc-rows a:hover .wv-arrow,.wv-xc-rows a:focus-visible .wv-arrow{transform:rotate(45deg)}
+.wv-xc-rows a:hover b{color:var(--gold)}
+.wv-xc .wv-xc-btn:hover{background:var(--y);border-color:var(--y);color:var(--ink)}
+
+@media (hover:hover){
+  .wv-xc:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-6px)}
+  .wv-xc:hover::after{background:var(--y)}
+  .wv-xc:hover .wv-xc-d,.wv-xc:hover .wv-xc-stat,.wv-xc:hover .wv-xc-n{color:#d6d4cc}
+  .wv-xc:hover .wv-xc-stat b{color:#fff}
+  .wv-xc:hover .wv-xc-rows,.wv-xc:hover .wv-xc-rows li{border-color:#ffffff1a}
+  .wv-xc:hover .wv-xc-tile{background:var(--y)}
+  .wv-xc:hover .wv-xc-tile svg{stroke:var(--ink)}
+  .wv-xc:hover .wv-xc-tile.is-persona .wv-ax-av{border-color:var(--ink)}
+  .wv-xc:hover .wv-xc-btn{background:var(--y);border-color:var(--y);color:var(--ink)}
+  .wv-xc:hover .wv-xc-rows a:hover b{color:var(--y)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .wv-xc,.wv-xc::after,.wv-xc-tile,.wv-xc-tile svg,.wv-xc-n,.wv-xc-d,.wv-xc-stat,.wv-xc-stat b,.wv-xc-rows,.wv-xc-rows li,.wv-xc-rows small,.wv-xc-rows .wv-arrow{transition:none}
+  .wv-xc:hover{transform:none}
+}

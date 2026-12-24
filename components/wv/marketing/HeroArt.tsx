@@ -51,7 +51,7 @@ export function ServiceHeroArt({ slug }: { slug: string }) {
   const Flow = FLOWS[slug as FlowSlug]
   if (!s || !Flow) return null
   return (
-    <section className="mk-stage" ref={ref} aria-hidden>
+    <section className="mk-hero-stage" ref={ref} aria-hidden>
       <div className="mk-board is-service">
         <Brand left={s.name} right="one of three connected services" />
         <div className="mk-grid is-single">
@@ -79,7 +79,7 @@ export function SubHeroArt({ service, sub }: { service: string; sub: string }) {
   const Flow = FLOWS[service as FlowSlug]
   if (!s || !p || !Flow) return null
   return (
-    <section className="mk-stage" ref={ref} aria-hidden>
+    <section className="mk-hero-stage" ref={ref} aria-hidden>
       <div className="mk-board is-service">
         <Brand left={p.name} right={s.name} />
         <div className="mk-subline">{p.oneLiner}</div>

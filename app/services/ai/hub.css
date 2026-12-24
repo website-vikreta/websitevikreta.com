@@ -9,7 +9,7 @@
 /* optical: text line-boxes carry ~16px of invisible leading, card edges don't. Where a gap is card-to-card, take it back. */
 .axh>section.axh-cost{padding-bottom:calc(var(--axs) - 16px)}
 @media (min-width:960px){.axh>section.axc-faq{padding-top:calc(var(--axs) - 16px)}}
-.axh-logos{padding-top:0;padding-bottom:var(--axs)}
+/* The logo strip is the hero foot: reuse .wv-hero-foot for the label, rule and spacing. */
 
 /* section heads: heading, then its line underneath. No split heading-left / line-right. */
 .axh .wv-sec-head{display:grid;grid-template-columns:none;align-items:start;gap:24px}
@@ -170,6 +170,13 @@
   .axb-copy-paste .axb-demo{order:2;align-self:stretch;margin:0}
   .axb-copy-paste .axb-txt{order:1}
 }
+
+/* explore cards: the four Applied AI areas, same group-card language as /services/web-development */
+.axh-explore{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.axh-explore-head{display:grid;gap:12px;margin-bottom:28px}
+.axh-explore-h{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,56px);line-height:.95;letter-spacing:-.01em}
+.axh-explore-p{max-width:56ch;font-size:16px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+@media (min-width:960px){.axh-explore-head{gap:14px;margin-bottom:40px}}
 
 /* steps: scroll-linked track */
 .axs{position:relative;display:grid;gap:32px;padding-left:32px}

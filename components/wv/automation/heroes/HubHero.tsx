@@ -47,6 +47,7 @@ export const toolLogo = (k: string) => TOOL_LOGOS[k]
 export function HeroShell({ secRef, className = '', copy, label, children }: { secRef: RefObject<HTMLElement | null>; className?: string; copy: ReactNode; label: string; children: ReactNode }) {
   return (
     <section ref={secRef} className={`hx-sec ${className}`}>
+      <div className="wv-grid-bg" aria-hidden />
       <div className="wv-wrap hx-in">
         <div className="hx-copy">{copy}</div>
         <div className="hx-stage" aria-hidden>{children}</div>
