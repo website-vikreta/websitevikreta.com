@@ -128,6 +128,7 @@ export const branch: Branch = {
         problem: 'Each proposal took a day or two to write from scratch.',
         built: 'A notes-to-draft flow in the team template, with a price approval step.',
         result: 'First drafts in [N] minutes. Price stays with the lead.',
+        flow: ['Discovery notes captured', 'Sections drafted in your template', 'Case study matched', 'Price and terms held for you', 'Approved and sent'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/ai-and-automation/ai-automation-connecting-tools', '/blog/ai-and-automation/establishing-human-oversight-automation'],
@@ -149,6 +150,21 @@ export const branch: Branch = {
           'Proposal generation that turns discovery notes into a client-ready draft in minutes. You approve price and terms first. Built for you in your own tools.',
         h1: ['Proposal automation', 'built for you.'],
         heroSub: 'Discovery notes in, a proposal in your template out. You set price and terms.',
+        shifts: [
+          { before: 'Two days to write a proposal', after: 'Draft ready after the call' },
+          { before: 'Copy-pasting old case studies', after: 'Best-fit proof pulled in' },
+          { before: 'Chasing a draft\'s approval', after: 'Price and terms held for your approval' },
+        ],
+        how: {
+          lead: 'Your call notes become a proposal in your template, with the right case study and the price left for you. You edit, approve and send.',
+          steps: [
+            { t: 'Notes in', d: 'A transcript, note or short form from the call starts the draft.' },
+            { t: 'Draft built', d: 'Problem, scope, timeline and team fill in your template and your tone.' },
+            { t: 'Proof matched', d: 'The closest case study from your library is added, not invented.' },
+            { t: 'Your price, your send', d: 'Price and terms wait for you. Approve, edit and send from your email.' },
+          ],
+          foot: 'Every draft keeps its source notes and your edits.',
+        },
         demo: {
           kind: 'doc',
           title: 'Watch a proposal fill in',
@@ -161,6 +177,8 @@ export const branch: Branch = {
             { label: 'Price and terms', value: 'Held for your approval.' },
           ],
           status: ['Notes read', 'Sections drafted', 'Case study matched', 'Waiting on you'],
+          outcome: 'Proposal drafted · price waiting for you',
+          exec: ['Sections drafted', 'Case study matched', 'Price held for approval'],
         },
         steps: [
           { title: 'Capture the call', body: 'Notes, a form or a transcript from your call tool feeds the flow.' },
@@ -210,6 +228,7 @@ export const branch: Branch = {
         problem: 'Replies to tender requests repeated the same answers by hand.',
         built: 'An answer library from past responses, with a team review step.',
         result: '[N] RFPs answered in a quarter, each reviewed by a person.',
+        flow: ['RFP arrives', 'Questions split out', 'Matched to past answers', 'Gaps flagged', 'Team reviews and submits'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/ai-and-automation/establishing-human-oversight-automation', '/blog/educational/ai-agent-api-security'],
@@ -231,16 +250,31 @@ export const branch: Branch = {
           'RFP response automation that drafts answers from your past wins. Your team reviews every line and approves price and terms before you submit.',
         h1: ['RFP response', 'automation.'],
         heroSub: 'Match each RFP question to your best past answer. Your team reviews every line.',
+        shifts: [
+          { before: 'Starting every RFP from a blank page', after: 'Answers pulled from past work' },
+          { before: 'Hunting for the approved answer', after: 'Every answer shows its source' },
+          { before: 'Sending with gaps unflagged', after: 'Gaps marked for a person before send' },
+        ],
+        how: {
+          lead: 'A new RFP is split into questions and matched to answers you have already written. Your team reviews every line before it goes out.',
+          steps: [
+            { t: 'Library first', d: 'Past RFPs, case studies and policy docs become one answer library.' },
+            { t: 'RFP read', d: 'Each question is pulled out and matched to the closest approved answer.' },
+            { t: 'Draft and flag', d: 'Answers are drafted, and anything without a source is marked for a person.' },
+            { t: 'Reviewed, then sent', d: 'Your team edits, you approve price and terms, then submit.' },
+          ],
+          foot: 'Every answer keeps its source, so review is quick.',
+        },
         demo: {
           kind: 'flow',
           title: 'From RFP to reviewed draft',
           nodes: [
             { id: 'rfp', label: 'New RFP arrives', app: 'Gmail' },
-            { id: 'split', label: 'Split into questions' },
+            { id: 'split', label: 'Split into questions', actor: 'ai' },
             { id: 'match', label: 'Match to past answers', app: 'Google Drive' },
-            { id: 'draft', label: 'Draft answers' },
+            { id: 'draft', label: 'Draft answers', actor: 'ai' },
             { id: 'review', label: 'Team reviews', app: 'Slack' },
-            { id: 'approve', label: 'You approve price and terms' },
+            { id: 'approve', label: 'You approve price and terms', actor: 'person' },
           ],
           edges: [
             ['rfp', 'split'],
@@ -249,6 +283,8 @@ export const branch: Branch = {
             ['draft', 'review'],
             ['review', 'approve'],
           ],
+          outcome: 'Draft ready · 4 gaps flagged for review',
+          exec: ['Questions split', 'Answers matched', 'Gaps flagged'],
         },
         steps: [
           { title: 'Build the library', body: 'We load your past RFPs, case studies and policy docs.' },
