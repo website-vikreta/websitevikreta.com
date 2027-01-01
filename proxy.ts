@@ -10,7 +10,7 @@ import type { NextRequest } from 'next/server'
  * the real production domain. Any host that is not the canonical production
  * origin gets a hard `noindex, nofollow`.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const host = request.headers.get('host') ?? ''
   const isProduction = host === 'www.websitevikreta.com'
 
