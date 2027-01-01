@@ -138,7 +138,13 @@ export const branch: Branch = {
         title: 'Carts recovered by one message',
         problem: 'Shoppers left at checkout and never came back.',
         built: 'A short WhatsApp reminder goes out after the cart is left, with the checkout link ready.',
-        result: 'Sample: abandoned carts recovered by chat.',
+        result: 'Sample: a cart left at checkout comes back as a paid order after one message.',
+        flow: [
+          'Shopper leaves checkout',
+          'Opt-in reminder goes out',
+          'AI answers the shipping question',
+          'Checkout link becomes a paid order',
+        ],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/ai-automation-connecting-tools'],
@@ -148,6 +154,15 @@ export const branch: Branch = {
           'Recover abandoned carts with WhatsApp. AI sends an opt-in reminder, answers questions and shares a checkout link. For Shopify and WooCommerce stores.',
         h1: ['Win back', 'abandoned carts'],
         heroSub: 'A cart left at checkout gets one helpful WhatsApp message, then a paid order.',
+        how: {
+          lead: 'A shopper leaves checkout, and one opt-in message brings them back. The AI answers questions and sends the checkout link.',
+          steps: [
+            { t: 'The cart is left', d: 'Shopify or WooCommerce passes the cart and the shopper\'s opt-in status in.' },
+            { t: 'The reminder goes out', d: 'A single approved WhatsApp template lands at the time you choose.' },
+            { t: 'The AI answers', d: 'Shipping, stock and sizing questions get a real reply in the same thread.' },
+            { t: 'The order comes back', d: 'The checkout link is ready, and the paid order lands in your store.' },
+          ],
+        },
         demo: {
           kind: 'chat',
           channel: 'whatsapp',
@@ -159,6 +174,8 @@ export const branch: Branch = {
             { from: 'user', text: 'Great, ordering now.' },
             { from: 'arjun', text: 'Thank you. Your order is confirmed and I will message you when it ships.' },
           ],
+          outcome: 'Checkout link sent · order recovered',
+          exec: ['Opt-in checked', 'Shipping answered', 'Order recovered'],
         },
         steps: [
           { title: 'Connect your store', body: 'Shopify or WooCommerce sends each abandoned cart to the agent, with the shopper\'s opt-in status.' },
@@ -226,7 +243,13 @@ export const branch: Branch = {
         title: 'Product questions answered at any hour',
         problem: 'Shoppers asked which product to pick and left when no one replied.',
         built: 'The assistant asks two questions, recommends a product and sends the checkout link.',
-        result: 'Sample: product questions answered in seconds, day and night.',
+        result: 'Sample: product questions answered in seconds, day and night, with the order placed in the chat.',
+        flow: [
+          'Shopper asks on WhatsApp or Instagram',
+          'AI asks budget and need',
+          'Two picks from the live catalog',
+          'Checkout link becomes an order',
+        ],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/ai-automation-connecting-tools', '/blog/business-growth/ai-automation-roi'],
@@ -236,6 +259,15 @@ export const branch: Branch = {
           'An AI shopping assistant that answers product questions, recommends items and sends checkout links on WhatsApp, Instagram DM and your website.',
         h1: ['An AI shopping', 'assistant'],
         heroSub: 'Shoppers ask on WhatsApp or Instagram and get a pick and a checkout link.',
+        how: {
+          lead: 'A shopper asks a question in chat and gets a real answer, two relevant picks and a checkout link, any hour.',
+          steps: [
+            { t: 'The question lands', d: 'WhatsApp, Instagram DM or site chat starts the same catalog-aware flow.' },
+            { t: 'The AI asks two things', d: 'Need and budget, so the pick fits instead of a generic list.' },
+            { t: 'It checks live stock', d: 'Sizes, variants and stock come from your store, not a static sheet.' },
+            { t: 'The checkout link goes out', d: 'The cart is pre-filled and the order lands in your store.' },
+          ],
+        },
         demo: {
           kind: 'chat',
           channel: 'whatsapp',
@@ -248,6 +280,8 @@ export const branch: Branch = {
             { from: 'user', text: 'Socks. Size M.' },
             { from: 'arjun', text: 'Size M is in stock. Here is your checkout link.', attachment: { kind: 'card', label: 'Checkout link · 1 item', meta: 'Opens your store checkout' } },
           ],
+          outcome: 'Merino socks set · size M · checkout link sent',
+          exec: ['Catalog checked', 'Two picks made', 'Checkout link sent'],
         },
         steps: [
           { title: 'Load your catalog', body: 'Products, variants, stock and sizing guides sync from your store.' },
