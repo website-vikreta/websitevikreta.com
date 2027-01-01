@@ -27,7 +27,7 @@ export function useSim(n: number, ms = 1100) {
     }, ms)
     return () => clearInterval(t)
   }, [inView, reduce, n, ms, run])
-  return { ref, step, done: step >= n, reduce, replay: () => setRun(r => r + 1) }
+  return { ref, step, done: step >= n, reduce, replay: () => { setStep(0); setRun(r => r + 1) } }
 }
 
 export const initials = (s: string) => s.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
