@@ -107,3 +107,139 @@
 
 /* replay is hidden by CSS, not by a reduced-motion render branch (that mismatches SSR) */
 @media (prefers-reduced-motion:reduce){.wv-sim-replay{display:none}}
+
+/* voice call: transcript player with a live execution strip */
+.wv-vsim{--e:cubic-bezier(.16,1,.3,1);width:100%;max-width:640px;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.wv-vsim-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.wv-vsim-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.wv-vsim-live i{width:7px;height:7px;border-radius:50%;background:var(--y);flex:none}
+.wv-vsim-live.is-live i{animation:wv-vsim-blink 1.2s infinite}
+.wv-vsim-title{min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.wv-vsim-tag{margin-left:auto;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.wv-vsim-body{display:grid;gap:0;padding:18px}
+.wv-vsim-body > * + *{margin-top:16px}
+.wv-vsim-player{display:flex;align-items:center;gap:12px;background:var(--ink);border-radius:16px;padding:10px 14px;color:var(--canvas)}
+.wv-vsim-play{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--ink);border:0;cursor:pointer;transition:transform .25s var(--e)}
+.wv-vsim-play:hover{transform:scale(1.06)}
+.wv-vsim-play svg{width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wv-vsim-wave{display:flex;align-items:center;gap:3px;flex:1;min-width:0;height:30px;overflow:hidden}
+.wv-vsim-wave span{flex:1;min-width:2px;max-width:4px;height:100%;border-radius:2px;background:var(--y);opacity:.9;transform:scaleY(calc(var(--h)*.55));transform-origin:center}
+.wv-vsim-wave.is-live span{animation:wv-vsim-wave .9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-60ms)}
+.wv-vsim-state{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--canvas) 70%,transparent)}
+.wv-vsim-lines{display:grid;gap:10px}
+.wv-vsim-line{display:grid;gap:3px;margin:0;font-size:14.5px;line-height:1.45;transition:opacity .55s var(--e)}
+.wv-vsim-line:not(.is-on){opacity:.16}
+.wv-vsim-who{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wv-vsim-line.is-agent .wv-vsim-who{color:var(--ink)}
+.wv-vsim-line.is-caller{padding-left:16px;border-left:2px solid var(--y)}
+.wv-vsim-line.is-caller .wv-vsim-who{color:var(--gold)}
+.wv-vsim-text{display:block}
+.wv-vsim-outcome{display:flex;align-items:center;gap:8px;overflow:hidden;max-height:90px;background:var(--y);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.35;transition:opacity .55s var(--e),max-height .55s var(--e),padding .55s var(--e),margin .55s var(--e)}
+.wv-vsim-outcome:not(.is-on){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0!important}
+.wv-vsim-exec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;overflow:hidden;max-height:320px;transition:opacity .5s var(--e),max-height .55s var(--e),margin .55s var(--e)}
+.wv-vsim-exec:not(.is-on){opacity:0;max-height:0;margin-top:0!important}
+.wv-vsim-exec li{display:grid;gap:7px;align-content:start;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:600;line-height:1.35}
+.wv-vsim-exec li span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--y);color:var(--ink);font-size:10px;font-weight:800}
+.wv-vsim-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.wv-vsim-note{font-size:12px;color:var(--muted)}
+.wv-vsim-replay{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .25s var(--e)}
+.wv-vsim-replay:hover{background:var(--surface-2)}
+@keyframes wv-vsim-wave{from{transform:scaleY(.18)}to{transform:scaleY(var(--h))}}
+@keyframes wv-vsim-blink{50%{opacity:.3}}
+@media (max-width:520px){.wv-vsim-exec{grid-template-columns:1fr}.wv-vsim-tag{margin-left:0}.wv-vsim-state{display:none}}
+@media (prefers-reduced-motion:reduce){.wv-vsim-wave span,.wv-vsim-live i{animation:none!important}.wv-vsim-replay{display:none}}
+
+/* chat playback: transcript, outcome and execution strip for the chat product pages */
+.wv-csim{--e:cubic-bezier(.16,1,.3,1);width:100%;max-width:640px;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.wv-csim-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.wv-csim-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.wv-csim-live i{width:7px;height:7px;border-radius:50%;background:var(--y);flex:none}
+.wv-csim-live.is-live i{animation:wv-vsim-blink 1.2s infinite}
+.wv-csim-title{min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.wv-csim-tag{margin-left:auto;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.wv-csim-body{display:grid;gap:0;padding:18px}
+.wv-csim-body > * + *{margin-top:16px}
+.wv-csim-thread{display:flex;flex-direction:column;gap:10px;background:var(--canvas);border-radius:16px;padding:14px}
+.wv-csim-msg{display:flex;gap:8px;align-items:flex-end;max-width:92%;transition:opacity .55s var(--e)}
+.wv-csim-msg:not(.is-on){opacity:.16}
+.wv-csim-msg.is-out{align-self:flex-end;flex-direction:row-reverse}
+.wv-csim-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wv-csim-who{font-size:11px;font-weight:600;color:var(--muted);padding-left:2px}
+.wv-csim-bub{margin:0;font-size:14px;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px}
+.wv-csim-msg.is-out .wv-csim-bub{background:var(--y);border-color:transparent;color:var(--ink);border-radius:16px 16px 4px 16px}
+.wv-csim-outcome{display:flex;align-items:center;gap:8px;overflow:hidden;max-height:140px;background:var(--y);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.35;transition:opacity .55s var(--e),max-height .55s var(--e),padding .55s var(--e),margin .55s var(--e)}
+.wv-csim-outcome:not(.is-on){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0!important}
+.wv-csim-exec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;overflow:hidden;max-height:320px;transition:opacity .5s var(--e),max-height .55s var(--e),margin .55s var(--e)}
+.wv-csim-exec:not(.is-on){opacity:0;max-height:0;margin-top:0!important}
+.wv-csim-exec li{display:grid;gap:7px;align-content:start;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:600;line-height:1.35}
+.wv-csim-exec li span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--y);color:var(--ink);font-size:10px;font-weight:800}
+.wv-csim-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.wv-csim-note{font-size:12px;color:var(--muted)}
+.wv-csim-replay{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .25s var(--e)}
+.wv-csim-replay:hover{background:var(--surface-2)}
+@media (max-width:520px){.wv-csim-exec{grid-template-columns:1fr}.wv-csim-tag{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.wv-csim-live i{animation:none!important}.wv-csim-replay{display:none}}
+
+/* ops playback: document, schedule and workflow runs for the automation-ops product pages */
+.wv-osim{--e:cubic-bezier(.16,1,.3,1);width:100%;max-width:640px;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.wv-osim-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.wv-osim-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.wv-osim-live i{width:7px;height:7px;border-radius:50%;background:var(--y);flex:none}
+.wv-osim-live.is-live i{animation:wv-vsim-blink 1.2s infinite}
+.wv-osim-title{min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.wv-osim-tag{margin-left:auto;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.wv-osim-body{display:grid;gap:0;padding:18px}
+.wv-osim-body>*+*{margin-top:16px}
+.wv-osim-paper{background:var(--canvas);border:1px solid var(--line);border-radius:16px;padding:18px}
+.wv-osim-paper h3{margin:0 0 12px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:24px;line-height:1}
+.wv-osim-paper dl{margin:0;display:flex;flex-direction:column}
+.wv-osim-paper dl>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;transition:opacity .55s var(--e),transform .55s var(--e)}
+.wv-osim-paper dl>div:not(.is-on){opacity:.16}
+.wv-osim-paper dt{color:var(--muted)}
+.wv-osim-paper dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.wv-osim-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.wv-osim-checks li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;transition:opacity .5s var(--e)}
+.wv-osim-checks li:not(.is-on){opacity:.16}
+.wv-osim-checks li span{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;background:var(--y);color:var(--ink);font-size:10px;font-weight:800}
+.wv-osim-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
+.wv-osim-tl::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.wv-osim-tl li{position:relative;display:grid;grid-template-columns:16px 84px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;font-size:14px;transition:opacity .5s var(--e)}
+.wv-osim-tl li:not(.is-on){opacity:.16}
+.wv-osim-dot{width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);z-index:1}
+.wv-osim-tl .is-done .wv-osim-dot{background:var(--ink)}
+.wv-osim-tl .is-paid .wv-osim-dot{background:var(--y);border-color:var(--ink)}
+.wv-osim-at{font-size:12px;font-weight:600;color:var(--muted)}
+.wv-osim-lbl{line-height:1.4}
+.wv-osim-tl .is-paid .wv-osim-lbl{font-weight:700}
+.wv-osim-flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.wv-osim-flow li{display:flex;flex-direction:column;align-items:stretch}
+.wv-osim-node{display:flex;align-items:center;gap:10px;min-width:0;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;transition:opacity .5s var(--e),background .5s var(--e),border-color .5s var(--e)}
+.wv-osim-flow li:not(.is-on) .wv-osim-node{opacity:.24}
+.wv-osim-flow li.is-on .wv-osim-node{background:var(--y);border-color:transparent}
+.wv-osim-node b{min-width:0;font-weight:600;line-height:1.3}
+.wv-osim-node i{margin-left:auto;flex:none;font-style:normal;font-size:11.5px;color:var(--muted)}
+.wv-osim-flow li.is-on .wv-osim-node i{color:var(--ink)}
+.wv-osim-logo{flex:none;width:20px;height:20px;object-fit:contain}
+.wv-osim-logo.is-txt{display:grid;place-items:center;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-size:10px;font-weight:800;text-transform:uppercase}
+.wv-osim-logo.is-icon{display:grid;place-items:center;color:var(--ink)}
+.wv-osim-logo.is-icon svg{width:18px;height:18px}
+.wv-osim-edge{width:2px;height:14px;margin-left:22px;background:var(--ink);opacity:.22}
+.wv-osim-outcome{display:flex;align-items:center;gap:8px;overflow:hidden;max-height:100px;background:var(--y);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.35;transition:opacity .55s var(--e),max-height .55s var(--e),padding .55s var(--e),margin .55s var(--e)}
+.wv-osim-outcome:not(.is-on){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0!important}
+.wv-osim-exec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;overflow:hidden;max-height:320px;transition:opacity .5s var(--e),max-height .55s var(--e),margin .55s var(--e)}
+.wv-osim-exec:not(.is-on){opacity:0;max-height:0;margin-top:0!important}
+.wv-osim-exec li{display:grid;gap:7px;align-content:start;background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:600;line-height:1.35}
+.wv-osim-exec li span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--y);color:var(--ink);font-size:10px;font-weight:800}
+.wv-osim-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.wv-osim-note{font-size:12px;color:var(--muted)}
+.wv-osim-replay{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .25s var(--e)}
+.wv-osim-replay:hover{background:var(--surface-2)}
+.wv-osim button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:520px){
+  .wv-osim-exec{grid-template-columns:1fr}
+  .wv-osim-tag{margin-left:0}
+  .wv-osim-tl li{grid-template-columns:16px minmax(0,1fr);row-gap:2px}
+  .wv-osim-at{grid-column:2;grid-row:1}
+  .wv-osim-lbl{grid-column:2;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.wv-osim-live i{animation:none!important}.wv-osim-replay{display:none}}
