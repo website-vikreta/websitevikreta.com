@@ -136,6 +136,7 @@ export const branch: Branch = {
         problem: 'The blog went quiet for weeks between posts.',
         built: 'Researched, fact-checked SEO posts, scheduled to the site.',
         result: '[N] posts a month, each checked by a person.',
+        flow: ['Search question picked', 'Outline and sources built', 'Draft written in your voice', 'Human fact check', 'Scheduled to your CMS'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/educational/google-ai-search-optimization-guide', '/blog/ai-and-automation/ai-strategy-real-world-outcomes'],
@@ -153,6 +154,11 @@ export const branch: Branch = {
           'AI SEO blog content for business. Your automation researches, drafts and schedules posts that answer real searches. A person checks every fact before it ships.',
         h1: ['AI SEO blog content.', 'Facts checked.'],
         heroSub: 'Researched posts that answer real searches. A person checks every fact.',
+        shifts: [
+          { before: 'A blank page on Sunday night', after: 'A brief and sources by Monday' },
+          { before: 'Claims checked from memory', after: 'Every stat linked to its source' },
+          { before: 'A blog that goes quiet', after: 'A post on the calendar every week' },
+        ],
         demo: {
           kind: 'doc',
           title: 'From keyword to scheduled post',
@@ -164,6 +170,18 @@ export const branch: Branch = {
             { label: 'Sources', value: '3 linked' },
           ],
           status: ['Researched', 'Drafted', 'Fact check', 'Approved', 'Scheduled'],
+          outcome: 'Post drafted, checked and scheduled',
+          exec: ['3 sources linked', 'Fact check passed', 'Scheduled to WordPress'],
+        },
+        how: {
+          lead: 'A question your buyers actually search becomes a checked, linked post in your CMS. The draft is fast; the fact check is human.',
+          steps: [
+            { t: 'Pick the question', d: 'We pull real search questions and keep the ones your buyers ask.' },
+            { t: 'Build the outline', d: 'The outline and source list are built before a line of the post is written.' },
+            { t: 'Draft and check', d: 'The draft lands in your voice. A person opens every source and fixes the claim.' },
+            { t: 'Publish on schedule', d: 'The finished post goes to WordPress or Webflow and out on the calendar.' },
+          ],
+          foot: 'Every post keeps its source links and fact-check notes.',
         },
         steps: [
           { title: 'Pick topics', body: 'We find the questions your buyers search and rank them by fit.' },
@@ -213,6 +231,7 @@ export const branch: Branch = {
         problem: 'Social posts depended on one busy founder remembering to write.',
         built: 'Your automation drafts in Slack, the founder approves, and posts schedule themselves.',
         result: '[N] posts a week, scheduled after approval.',
+        flow: ['Topic arrives in Slack', 'Draft written in your voice', 'You approve in the thread', 'Post scheduled to LinkedIn, X or Instagram', 'Confirmation posted back'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/ai-and-automation/establishing-human-oversight-automation', '/blog/ai-and-automation/ai-automation-connecting-tools'],
@@ -229,10 +248,15 @@ export const branch: Branch = {
           'AI social media content for LinkedIn, X and Instagram. Message your automation to draft and schedule posts. You approve each one. Run in your own accounts.',
         h1: ['AI social media content.', 'Schedule by message.'],
         heroSub: 'Draft in chat, approve, and it posts to LinkedIn, X and Instagram.',
+        shifts: [
+          { before: 'Posting when you remember', after: 'Queued for tomorrow at 10' },
+          { before: 'Rewriting one idea for each channel', after: 'One draft, cut for each channel' },
+          { before: 'Approving from a dashboard', after: 'Approving in the chat' },
+        ],
         demo: {
           kind: 'chat',
           channel: 'team',
-          title: 'Schedule a post by message a post',
+          title: 'Schedule a post by message',
           messages: [
             { from: 'Shubham', text: 'Ira, schedule a LinkedIn post tomorrow 10am about our new AI HR page.' },
             { from: 'ira', text: 'Draft is ready. Short hook, three bullets, one link. Want a different tone?' },
@@ -243,6 +267,18 @@ export const branch: Branch = {
               attachment: { kind: 'card', label: 'LinkedIn post, scheduled', meta: 'Tomorrow 10:00 AM' },
             },
           ],
+          outcome: 'Post scheduled for tomorrow, 10:00 AM',
+          exec: ['Draft approved', 'LinkedIn queue updated', 'Time confirmed'],
+        },
+        how: {
+          lead: 'You send a topic and a time in Slack. The draft comes back for approval, and nothing posts until you say yes.',
+          steps: [
+            { t: 'Message the brief', d: 'Send the topic, channel and time in Slack. There is no new dashboard to learn.' },
+            { t: 'Draft in your voice', d: 'The automation writes the hook, post and link, then shows them in the thread.' },
+            { t: 'Approve or edit', d: 'Change the tone or say go. The post waits for your yes.' },
+            { t: 'Schedule and confirm', d: 'It queues the post and tells you when it is live.' },
+          ],
+          foot: 'The thread keeps the draft, the approval and the scheduled time.',
         },
         steps: [
           { title: 'Connect', body: 'Link your social accounts and pick where you chat with it.' },
