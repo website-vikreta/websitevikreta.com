@@ -131,6 +131,7 @@ export const branch: Branch = {
         problem: 'Invoices went out days late, whenever someone found the time.',
         built: 'Invoices built from closed jobs and posted to the accounting tool.',
         result: 'Invoice sent [N] minutes after the job closes.',
+        flow: ['Job marked done', 'Invoice built from your data', 'Posted to QuickBooks', 'Sent with a pay link'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/business-growth/ai-automation-roi', '/blog/ai-and-automation/ai-automation-connecting-tools'],
@@ -152,6 +153,21 @@ export const branch: Branch = {
           'Invoice automation that creates and sends invoices when a job closes, inside QuickBooks, Xero or Zoho Books. We run it ourselves in Make. Built for you.',
         h1: ['Invoice automation', 'that just runs.'],
         heroSub: 'Invoices created from closed jobs and sent from your QuickBooks or Xero.',
+        shifts: [
+          { before: 'Invoices sent when you remember', after: 'Sent the day work ends' },
+          { before: 'Totals re-keyed into the books', after: 'Posted to QuickBooks or Xero' },
+          { before: 'Month-end numbers hunted', after: 'Outstanding total, always live' },
+        ],
+        how: {
+          lead: 'A job closes or a milestone lands, and the invoice is built, posted and sent before anyone opens a spreadsheet.',
+          steps: [
+            { t: 'Work closes', d: 'A closed job, won deal or milestone starts the run.' },
+            { t: 'Invoice built', d: 'Client, work, rate and terms fill in from your own data.' },
+            { t: 'Posted to books', d: 'QuickBooks or Xero gets the invoice with your numbering and tax settings.' },
+            { t: 'Sent with a link', d: 'The email goes out with a pay link. New or large invoices can wait for your check.' },
+          ],
+          foot: 'Every invoice keeps its job link, books entry and pay status.',
+        },
         demo: {
           kind: 'doc',
           title: 'An invoice builds itself',
@@ -164,6 +180,8 @@ export const branch: Branch = {
             { label: 'Books', value: 'Posted to QuickBooks' },
           ],
           status: ['Job marked done', 'Invoice drafted', 'Posted to your books', 'Sent with pay link'],
+          outcome: 'Invoice INV-1042 sent · posted to QuickBooks',
+          exec: ['Built from job data', 'Posted to books', 'Pay link sent'],
         },
         steps: [
           { title: 'Trigger', body: 'A job closes, a deal is won or a milestone is hit.' },
@@ -213,6 +231,7 @@ export const branch: Branch = {
         problem: 'Staff avoided chasing overdue invoices, so they sat for weeks.',
         built: 'Scheduled reminders in the practice voice, with alerts for large balances.',
         result: 'Average days to pay down from [N] to [N].',
+        flow: ['Open invoices checked daily', 'Nudge at due date', 'Nudge at +3 days', 'Nudge at +7 days', 'Stops when paid'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/business-growth/ai-automation-roi', '/blog/ai-and-automation/establishing-human-oversight-automation'],
@@ -234,6 +253,21 @@ export const branch: Branch = {
           'Automate invoice reminders that nudge late payers at due, +3 and +7 days and stop when paid. Works with QuickBooks and Xero. You approve any write-off.',
         h1: ['Automate invoice', 'reminders.'],
         heroSub: 'Short, polite reminders on a schedule. They stop the moment you are paid.',
+        shifts: [
+          { before: 'Reminders sent by hand', after: 'Nudges go out on day 0, 3 and 7' },
+          { before: 'Awkward calls to ask for money', after: 'A polite reminder in your voice' },
+          { before: 'Paid invoices still chased', after: 'Reminders stop when payment lands' },
+        ],
+        how: {
+          lead: 'Open invoices are checked every day. A short, polite nudge goes out on your schedule and stops the moment the money lands.',
+          steps: [
+            { t: 'Reads your books', d: 'QuickBooks, Xero or Zoho Books is checked for open invoices each day.' },
+            { t: 'Nudges on time', d: 'Messages go at due, +3 and +7 days, written in your voice.' },
+            { t: 'You get the hard ones', d: 'Slow or large balances are flagged to you in Slack or email.' },
+            { t: 'Stops on payment', d: 'Paid means done. Reminders end and the books update.' },
+          ],
+          foot: 'Every reminder keeps its schedule, channel and payment status.',
+        },
         demo: {
           kind: 'timeline',
           title: 'Nudges that stop when paid',
@@ -243,6 +277,8 @@ export const branch: Branch = {
             { at: '+7 days', label: 'Nudge 2: asks for a date. You get an alert.', state: 'pending' },
             { at: 'Paid', label: 'Reminders stop. Invoice marked paid.', state: 'paid' },
           ],
+          outcome: 'Invoice paid · reminders stopped',
+          exec: ['Open invoices checked', 'Two nudges sent', 'Payment matched'],
         },
         steps: [
           { title: 'Read your open invoices', body: 'We sync with QuickBooks, Xero or Zoho Books each day.' },
