@@ -148,6 +148,7 @@ export const branch: Branch = {
         problem: 'Each offer took about 45 minutes of copy and paste, and wrong start dates slipped through.',
         built: 'The template is filled from the hiring sheet, a person approves, and it goes out for e-sign.',
         result: 'Sample: under 2 minutes per offer, approved by a person every time.',
+        flow: ['Request in chat', 'Template filled', 'You approve', 'Sent for e-sign', 'Signed copy filed'],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/establishing-human-oversight-automation'],
@@ -157,6 +158,21 @@ export const branch: Branch = {
           'Automate offer letters: fill, approve and send in minutes. We automate the typing. You approve every offer. Built in your own accounts. Done for you.',
         h1: ['Offer letter', 'automation'],
         heroSub: 'Give the name, role and start date. The letter is ready to sign.',
+        shifts: [
+          { before: '45 minutes per offer letter', after: 'One line in chat' },
+          { before: 'Contracts sent in email threads', after: 'Signed copy filed automatically' },
+          { before: 'Chasing candidates for signatures', after: 'Reminders go out on their own' },
+        ],
+        how: {
+          lead: 'One line in chat starts the letter. The template is filled from your hiring sheet, you approve, and the signed copy files itself.',
+          steps: [
+            { t: 'One line starts it', d: 'Ask in Slack or fill a short form with the candidate and the role.' },
+            { t: 'Template filled', d: 'Role, pay, start date and terms come from your sheet and your template.' },
+            { t: 'You approve', d: 'The draft comes to you with the fields shown. Nothing sends without your yes.' },
+            { t: 'Signed and filed', d: 'It goes out for e-sign, and the signed copy lands in the candidate folder.' },
+          ],
+          foot: 'Every letter keeps its approval trail and signed copy.',
+        },
         demo: {
           kind: 'doc',
           title: 'Fill an offer letter',
@@ -169,6 +185,8 @@ export const branch: Branch = {
             { label: 'Manager', value: 'Shubham' },
           ],
           status: ['Filled from template', 'Waiting for your approval', 'Approved', 'Sent for e-sign'],
+          outcome: 'Offer sent for e-sign · signed copy filed',
+          exec: ['Template filled', 'Approved by you', 'Sent for e-sign'],
         },
         steps: [
           { title: 'Add the details', body: 'Type "Offer letter for Neel" in chat, or fill a short form.' },
@@ -232,6 +250,7 @@ export const branch: Branch = {
         problem: 'New hires waited days for accounts, and the checklist lived in one manager\'s head.',
         built: 'One signed offer now triggers the welcome email, NDA, task lists and day 1, 7 and 30 check-ins.',
         result: 'Sample: no missed checklist items in week one.',
+        flow: ['Offer signed', 'Welcome email and paperwork sent', 'IT and manager tasks issued', 'Day 1, 7 and 30 check-ins'],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/ai-strategy-real-world-outcomes'],
@@ -241,6 +260,21 @@ export const branch: Branch = {
           'Employee onboarding automation for small teams. Welcome, paperwork, tasks and check-ins run on time, handled by our AI HR agent. Built in your tools.',
         h1: ['Employee onboarding', 'automation'],
         heroSub: 'New hire signs, gets accounts and a first-week plan. No checklist chasing.',
+        shifts: [
+          { before: 'Accounts requested by email', after: 'IT gets its task list on signature' },
+          { before: 'Week-one checklist in a manager\'s head', after: 'Day 1, 7 and 30 check-ins scheduled' },
+          { before: 'New hires chase their own setup', after: 'Welcome, paperwork and intro in one flow' },
+        ],
+        how: {
+          lead: 'A signed offer starts the whole week: welcome email, paperwork, account requests and check-ins. Each one reaches the right person on time.',
+          steps: [
+            { t: 'Offer is signed', d: 'That single event starts the flow. Nobody has to remember day one.' },
+            { t: 'Paperwork goes out', d: 'The new hire gets the welcome email, NDA and forms in one message.' },
+            { t: 'Tasks reach owners', d: 'IT and the manager get short lists with dates, not a shared checklist.' },
+            { t: 'Check-ins run', d: 'Day 1, 7 and 30 messages go out, and anything off is flagged to you.' },
+          ],
+          foot: 'Every hire has one timeline, from signature to day 30.',
+        },
         demo: {
           kind: 'timeline',
           title: 'A new hire\'s first 30 days',
@@ -251,6 +285,8 @@ export const branch: Branch = {
             { at: 'Day 7', label: 'Check-in message to the new hire', state: 'pending' },
             { at: 'Day 30', label: 'Review reminder to the manager', state: 'pending' },
           ],
+          outcome: 'New hire set up · day 1, 7 and 30 scheduled',
+          exec: ['Welcome sent', 'Tasks assigned', 'Check-ins scheduled'],
         },
         steps: [
           { title: 'Offer is signed', body: 'That one event starts the whole flow. Nobody has to remember.' },
