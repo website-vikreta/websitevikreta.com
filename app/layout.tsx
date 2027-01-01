@@ -76,7 +76,7 @@ export default function RootLayout({
                 actually firing; still hand-rolled (not @next/third-parties) so it stays behind the hostname
                 gate below instead of loading on stage/localhost too.
 
-                The hostname check below (same guard as middleware.ts's isProduction) has to live
+                The hostname check below (same guard as proxy.ts's isProduction) has to live
                 inside the script, not as a server-side conditional — gating this render with
                 headers()/cookies() would force the whole app out of static generation. GA_ID is set
                 in .env.local for local testing convenience, so without this, localhost and the

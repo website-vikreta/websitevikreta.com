@@ -24,17 +24,17 @@ export type ChatMessage = {
 }
 
 export type Demo =
-  | { kind: 'chat'; channel: 'whatsapp' | 'sms' | 'web' | 'team'; title: string; messages: ChatMessage[] }
-  | { kind: 'call'; title: string; caller: string; lines: { who: 'agent' | 'caller'; text: string }[]; outcome: string; audio?: string }
-  | { kind: 'doc'; title: string; docTitle: string; fields: { label: string; value: string }[]; status: string[] }
-  | { kind: 'timeline'; title: string; events: { at: string; label: string; state: 'done' | 'pending' | 'paid' }[] }
-  | { kind: 'flow'; title: string; nodes: { id: string; label: string; app?: string }[]; edges: [string, string][] }
+  | { kind: 'chat'; channel: 'whatsapp' | 'sms' | 'web' | 'team'; title: string; messages: ChatMessage[]; outcome?: string; exec?: string[] }
+  | { kind: 'call'; title: string; caller: string; direction?: 'inbound' | 'outbound'; lines: { who: 'agent' | 'caller'; text: string }[]; outcome: string; audio?: string }
+  | { kind: 'doc'; title: string; docTitle: string; fields: { label: string; value: string }[]; status: string[]; outcome?: string; exec?: string[] }
+  | { kind: 'timeline'; title: string; events: { at: string; label: string; state: 'done' | 'pending' | 'paid' }[]; outcome?: string; exec?: string[] }
+  | { kind: 'flow'; title: string; nodes: { id: string; label: string; app?: string; actor?: 'ai' | 'person' }[]; edges: [string, string][]; outcome?: string; exec?: string[] }
   | { kind: 'fanout'; title: string; source: string; outputs: { channel: string; text: string }[] }
   | { kind: 'beforeAfter'; title: string; before: { src: string; alt: string }; after: { src: string; alt: string; video?: string }; caption: string }
 
 export type Scenario = { industry: string; photo: string; alt: string; line: string }
 export type Shift = { before: string; after: string }
-export type CaseStudy = { client: string; title: string; problem: string; built: string; result: string; placeholder?: boolean }
+export type CaseStudy = { client: string; title: string; problem: string; built: string; result: string; flow?: string[]; placeholder?: boolean }
 export type Video = { title: string; poster: string; youtubeId?: string } // TODO(owner): youtubeId
 
 export type ProductPage = {
@@ -47,6 +47,8 @@ export type ProductPage = {
   steps: Step[]
   faqs: Faq[]
   related: string[]
+  /** Optional richer how-it-runs block for the voice and chat product pages. */
+  how?: { lead: string; steps: { t: string; d: string }[]; foot?: string }
 }
 
 export type Product = {

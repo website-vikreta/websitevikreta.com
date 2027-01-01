@@ -152,6 +152,7 @@ export const branch: Branch = {
         problem: 'Form leads were copied into the CRM by hand, often a day late.',
         built: 'Forms, inbox and CRM connected: record created, owner assigned, Slack alert sent.',
         result: 'Sample: new lead in the CRM in under 15 seconds.',
+        flow: ['Form filled', 'Duplicate checked', 'Contact and deal created', 'Owner alerted in Slack', 'Follow-up drafted'],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/make-vs-n8n-vs-custom-code'],
@@ -161,6 +162,21 @@ export const branch: Branch = {
           'CRM automation that logs leads, calls and next steps for you. Works with HubSpot, Zoho, Slack and Gmail. Built in your accounts, live in days.',
         h1: ['CRM', 'automation'],
         heroSub: 'Every lead lands in your CRM, tagged and assigned. Nobody retypes anything.',
+        shifts: [
+          { before: 'Retyping leads into the CRM', after: 'Lead lands in HubSpot, tagged' },
+          { before: 'Guessing who should follow up', after: 'Owner and next step assigned' },
+          { before: 'Follow-ups forgotten in the inbox', after: 'Draft reply waiting for you' },
+        ],
+        how: {
+          lead: 'A lead fills a form, and the record, the owner and the first follow-up are already waiting in your CRM. Nobody copies anything across.',
+          steps: [
+            { t: 'Lead lands', d: 'Forms, chat and email feed one stream, with the source attached.' },
+            { t: 'Cleaned first', d: 'Duplicates and missing fields are caught before a record is made.' },
+            { t: 'Deal created', d: 'The contact, company and deal land in HubSpot with the owner set.' },
+            { t: 'Follow-up ready', d: 'Slack pings the owner and Gmail has a draft built from the deal notes.' },
+          ],
+          foot: 'Each run leaves the source, owner and next step on the deal.',
+        },
         demo: {
           kind: 'flow',
           title: 'Form to CRM to follow-up',
@@ -177,6 +193,8 @@ export const branch: Branch = {
             ['crm', 'slack'],
             ['crm', 'mail'],
           ],
+          outcome: 'Contact, deal and follow-up ready in HubSpot',
+          exec: ['Duplicate check run', 'Owner assigned', 'Follow-up drafted'],
         },
         steps: [
           { title: 'Capture', body: 'Every lead source feeds one place: forms, email, chat and calls.' },
@@ -240,6 +258,7 @@ export const branch: Branch = {
         problem: 'Invoices and forms were retyped into spreadsheets at month end.',
         built: 'AI reads each PDF, checks required fields and writes clean rows to the sheet.',
         result: 'Sample: month-end data entry cut from days to hours.',
+        flow: ['File lands in the inbox', 'Fields read and scored', 'Totals and dates checked', 'Clean row saved to the sheet'],
         placeholder: true,
       },
       reading: ['/blog/educational/ai-agent-api-security'],
@@ -249,6 +268,21 @@ export const branch: Branch = {
           'Document data extraction with AI: read invoices, forms and PDFs, send clean data to your sheet or CRM. Doubtful items go to a person. Built in your tools.',
         h1: ['Document data', 'extraction'],
         heroSub: 'Invoices and forms get read, checked and filed into your sheet or CRM.',
+        shifts: [
+          { before: 'Invoice data typed from PDFs', after: 'Fields read and filed automatically' },
+          { before: 'Line items checked by hand', after: 'Totals and dates checked before saving' },
+          { before: 'The source file lost in a folder', after: 'Original PDF attached to every row' },
+        ],
+        how: {
+          lead: 'Invoices and forms arrive by email or folder. The automation reads the fields, checks the numbers and writes a clean row where your team already works.',
+          steps: [
+            { t: 'Files arrive', d: 'Email attachments and folder drops are picked up automatically.' },
+            { t: 'Fields read', d: 'Vendor, date, total and tax are pulled, each with a confidence score.' },
+            { t: 'Rules check', d: 'Totals, dates and duplicates are tested. Anything odd waits for a person.' },
+            { t: 'Clean row saved', d: 'The data lands in Sheets, Airtable or your CRM with the original file attached.' },
+          ],
+          foot: 'Each row keeps the original file and the confidence score.',
+        },
         demo: {
           kind: 'doc',
           title: 'An invoice, read in seconds',
@@ -261,6 +295,8 @@ export const branch: Branch = {
             { label: 'Total', value: '$1,284.00' },
           ],
           status: ['File received', 'Fields read', 'Checked against rules', 'Saved to your sheet'],
+          outcome: 'Invoice read and saved to your sheet',
+          exec: ['5 fields extracted', 'Totals checked', 'Original PDF filed'],
         },
         steps: [
           { title: 'Files arrive', body: 'Email attachments or folder uploads trigger the flow.' },
@@ -324,6 +360,7 @@ export const branch: Branch = {
         problem: 'Routine ops requests lived in one person\'s inbox and spreadsheets.',
         built: 'It takes requests in Slack, runs the workflows and reports back in the thread.',
         result: 'Sample: routine requests handled with nobody retyping.',
+        flow: ['Request in team chat', 'Teammate checks your tools', 'Draft or action ready', 'You approve in the thread', 'Result posted back'],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/mcp-explained-direct-ai-tool-integration', '/blog/ai-and-automation/establishing-human-oversight-automation'],
@@ -333,6 +370,21 @@ export const branch: Branch = {
           'AI teammates you brief in plain English, inside your Slack, WhatsApp or Teams group. We run our own company this way. Built in your accounts, live in ~14 days.',
         h1: ['Your own', 'AI assistant'],
         heroSub: 'A named teammate in your Slack that does real work. Built in your accounts.',
+        shifts: [
+          { before: 'Routine requests sat in one inbox', after: 'The teammate picks them up in Slack' },
+          { before: 'Copying answers between tools', after: 'It reads your sheet, calendar and docs' },
+          { before: 'Every action needed a follow-up', after: 'Sensitive steps wait for your yes' },
+        ],
+        how: {
+          lead: 'You ask in plain English in the chat you already use. The teammate does the work in your tools and comes back with the result or one question.',
+          steps: [
+            { t: 'Ask in chat', d: 'A request like "offer letter for Neel" starts the run in Slack or WhatsApp.' },
+            { t: 'It checks your tools', d: 'The teammate reads the sheet, template and calendar it needs.' },
+            { t: 'Work comes back', d: 'A draft, a record or a summary appears in the same thread.' },
+            { t: 'You stay in charge', d: 'Sensitive steps wait for your yes. Then it sends and logs the result.' },
+          ],
+          foot: 'Every request keeps its thread, approval and result.',
+        },
         demo: {
           kind: 'chat',
           channel: 'team',
@@ -343,6 +395,8 @@ export const branch: Branch = {
             { from: 'Shubham', text: 'Approved. Send it.' },
             { from: 'meher', text: 'Sent for e-sign. I will remind him in 2 days if it is still open.' },
           ],
+          outcome: 'Draft approved and sent for e-sign',
+          exec: ['Template pulled', 'Fields checked', 'Approval recorded'],
         },
         steps: [
           { title: 'Pick the jobs', body: 'We choose the 3 to 5 tasks you want off your plate first.' },

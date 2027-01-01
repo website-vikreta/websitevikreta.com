@@ -128,6 +128,7 @@ export const branch: Branch = {
         problem: 'Making ad creative and posts by hand took about 20 hours a week.',
         built: 'AI UGC video ads and content automation, with a disclosed AI presenter.',
         result: 'Manual work dropped from 20 hours a week to 1.',
+        flow: ['Product link and offer', 'Hooks and scripts approved', 'AI presenter renders each script', 'Cuts and captions labelled AI', 'Files ready for Meta and TikTok'],
       },
       reading: ['/blog/ai-and-automation/establishing-human-oversight-automation', '/blog/business-growth/ai-automation-roi'],
       includes: [
@@ -148,7 +149,22 @@ export const branch: Branch = {
           'AI UGC video ads for Shopify and D2C brands. A disclosed AI presenter, scripts, and 10 variants ready for Meta and TikTok. Done for you by Website Vikreta.',
         h1: ['AI UGC video ads.', 'Made in days.'],
         heroSub: 'Creator-style video ads from a product link. The presenter is disclosed as AI.',
+        shifts: [
+          { before: 'Booking creators for every test', after: 'A batch of variants in days' },
+          { before: 'One hook per shoot', after: 'Ten hooks per batch' },
+          { before: 'A reshoot for one line', after: 'A re-render for one line' },
+        ],
         demo: ugcDemo,
+        how: {
+          lead: 'A product link and an offer go in. A batch of disclosed AI-presenter ads comes out, cut for Meta and TikTok.',
+          steps: [
+            { t: 'Brief the batch', d: 'Send the product, the offer and the buyer. A 20-minute call is enough.' },
+            { t: 'Pick the hooks', d: 'We write hooks and scripts. You keep the ones that sound like your brand.' },
+            { t: 'Render and cut', d: 'Our AI presenter, or yours, delivers each script. Every file is cut and labelled AI.' },
+            { t: 'Test the winners', d: 'Run the ads, send the results, and the next batch is built from what held attention.' },
+          ],
+          foot: 'Every file carries the AI label and the hook it was tested against.',
+        },
         steps: [
           { title: 'Send the product', body: 'A link, photos, and your offer. Tell us who buys it and why.' },
           { title: 'Pick hooks', body: 'We write a batch of hooks and scripts. You approve or edit them.' },
@@ -197,6 +213,7 @@ export const branch: Branch = {
         problem: 'Every product update meant a new shoot and a long wait.',
         built: 'An AI spokesperson template, disclosed as AI, with scripts the team approves.',
         result: '[N] videos a month, no reshoots.',
+        flow: ['Update brief arrives', 'Script approved in your voice', 'Presenter renders the cut', 'Captions and sizes added', 'Video published'],
         placeholder: true,
       }, // TODO(owner): confirm client and real result
       reading: ['/blog/ai-and-automation/ai-strategy-real-world-outcomes', '/blog/ai-and-automation/establishing-human-oversight-automation'],
@@ -218,6 +235,11 @@ export const branch: Branch = {
           'AI spokesperson videos for your product, onboarding, and ads. Use our presenter or build your own, disclosed as AI. Scripts, edits, and updates handled.',
         h1: ['AI spokesperson videos.', 'One face, every video.'],
         heroSub: 'One AI face for explainers, launches and updates. Change a line, skip the reshoot.',
+        shifts: [
+          { before: 'Booking a studio for an update', after: 'Changing one line and re-rendering' },
+          { before: 'One video per shoot', after: 'A template for every update' },
+          { before: 'Waiting on a presenter', after: 'A presenter on call' },
+        ],
         demo: {
           kind: 'chat',
           channel: 'team',
@@ -232,6 +254,18 @@ export const branch: Branch = {
               attachment: { kind: 'card', label: 'Launch video, 30s', meta: '9:16 and 1:1' },
             },
           ],
+          outcome: 'Launch video rendered in 9:16 and 1:1',
+          exec: ['Script approved', 'AI label applied', 'Two formats exported'],
+        },
+        how: {
+          lead: 'A script and a presenter are all you need. Change a line later and the video is re-rendered without a shoot.',
+          steps: [
+            { t: 'Choose the face', d: 'Use our presenter, or build your own with written consent.' },
+            { t: 'Write the script', d: 'Send bullets. The script comes back in your voice for approval.' },
+            { t: 'Render once', d: 'The presenter delivers it on camera, with captions and the sizes you need.' },
+            { t: 'Update without a shoot', d: 'Change a line and re-render. No studio, no calendar hold.' },
+          ],
+          foot: 'The presenter is labelled AI on every cut, and the script stays in your account.',
         },
         steps: [
           { title: 'Choose a face', body: 'Use our presenter, or we build your own AI presenter. Your own needs written consent.' },

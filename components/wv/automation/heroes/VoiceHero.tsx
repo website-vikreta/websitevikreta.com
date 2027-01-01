@@ -29,7 +29,7 @@ export function useStage(end: number, start = 0, hold = 3500) {
     }, 100)
     return () => { clearInterval(id); io.disconnect() }
   }, [reduce, end, start, hold])
-  return { ref, t, reduce }
+  return { ref, t, reduce, replay: () => setT(start) }
 }
 
 export function Lg({ k, s = 20 }: { k: string; s?: number }) {
@@ -58,7 +58,7 @@ export default function VoiceHero({ branch, product }: HeroProps) {
   const d = product?.page?.demo ?? branch.demo
   const demo = d.kind === 'call' ? d : (branch.demo as Extract<typeof d, { kind: 'call' }>)
   const L = demo.lines
-  const outbound = product?.slug === 'outbound-lead-qualification'
+  const outbound = demo.direction === 'outbound' || product?.slug === 'outbound-lead-qualification'
   const biz = /(?:calling|for) ([A-Z][\w&' ]+?)[.,]/.exec(L[0]?.text ?? '')?.[1] ?? 'Bright Smile Dental'
   const who = demo.caller.split('·')[1]?.trim() ?? 'New patient'
   const slot = demo.outcome.split('·').slice(0, 2).join('·').trim()
@@ -66,13 +66,18 @@ export default function VoiceHero({ branch, product }: HeroProps) {
   const lastLine = tick(L.length - 1)
   const book = lastLine + 900
   const sms = book + 1100
-  const { ref, t, reduce } = useStage(sms + 600, tick(1))
+  const { ref, t, reduce, replay } = useStage(sms + 600, tick(1))
   const shown = L.filter((_, i) => t >= tick(i)).length
   const cur = L[Math.max(0, shown - 1)]
   const live = t < book && !reduce
   const au = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
+  const desk = product?.slug === 'ai-receptionist' || product?.slug === 'outbound-lead-qualification'
   const toggle = () => {
+    if (!demo.audio) {
+      replay()
+      return
+    }
     const a = au.current
     if (!a) return
     if (a.paused) a.play().then(() => setPlaying(true)).catch(() => {})
@@ -80,66 +85,103 @@ export default function VoiceHero({ branch, product }: HeroProps) {
   }
   const persona = PERSONAS.arjun
   const cp = heroCopy(branch, product)
+
+  const call = (
+    <div className="hb-call">
+      <div className="hb-call-top" aria-hidden>
+        <span className="hb-live"><i /> {outbound ? 'Outgoing call' : 'Incoming call'}</span>
+        <span>{outbound ? who : biz}</span>
+        <span className="hb-mono">{mmss(Math.min(t, book))}</span>
+      </div>
+      <div className="hb-av">
+        <span className={`hb-ring ${live ? 'is-live' : ''}`} aria-hidden />
+        <span className={`hb-ring is-2 ${live ? 'is-live' : ''}`} aria-hidden />
+        <div className="hb-av-img">
+          <Image src={persona.img.front} alt={persona.img.alt} fill sizes="36px" preload />
+        </div>
+        <em><strong>AI assistant</strong> · {outbound ? 'Summit Roofing' : biz}</em>
+      </div>
+      <div className={`hb-wave ${live ? 'is-live' : ''} is-${cur?.who}`} aria-hidden>
+        {WAVE.map((h, i) => <span key={i} style={{ ['--i' as string]: i, ['--h' as string]: h }} />)}
+      </div>
+      <div className="hb-lines" role="log" aria-label="Call transcript">
+        <AnimatePresence initial={false}>
+          {L.slice(Math.max(0, shown - 3), shown).map((l, k) => {
+            const idx = Math.max(0, shown - 3) + k
+            return (
+              <motion.p key={idx} className={`hb-line is-${l.who}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 0.45 + 0.275 * k, y: 0 }} transition={reduce ? { duration: 0 } : { duration: 0.5, ease }}>
+                <b>{l.who === 'agent' ? 'AI' : outbound ? who.split(' ')[0] : 'Caller'}</b> {l.text}
+              </motion.p>
+            )
+          })}
+        </AnimatePresence>
+      </div>
+      {demo.audio && <audio ref={au} src={demo.audio} preload="none" onEnded={() => setPlaying(false)} />}
+      <button type="button" className={`hb-hear${demo.audio ? '' : ' is-replay'}`} onClick={toggle} aria-pressed={demo.audio ? playing : undefined}
+        title={!demo.audio && process.env.NODE_ENV !== 'production' ? 'TODO(owner): record call audio and set demo.audio' : undefined}>
+        <span aria-hidden>{demo.audio && playing ? '❚❚' : '▶'}</span> {demo.audio ? (playing ? 'Pause sample call' : 'Hear a sample call') : 'Replay the call'}
+      </button>
+    </div>
+  )
+
+  const side = (
+    <div className={`hb-side${desk ? ' is-desk' : ''}`} aria-hidden>
+      <motion.div className="hb-card hb-cal" initial={false} animate={{ opacity: t >= book ? 1 : 0, x: t >= book ? 0 : 60, scale: t >= book ? 1 : 0.94 }} transition={{ duration: 0.7, ease }}>
+        <Lg k="googlecalendar" s={26} />
+        <div><strong>{slot}</strong><small>{outbound ? 'On-site estimate' : biz}</small></div>
+        <span className="hb-tick">✓</span>
+      </motion.div>
+      {outbound ? (
+        <motion.div className="hb-card hb-crm" initial={false} animate={{ opacity: t >= sms ? 1 : 0, y: t >= sms ? 0 : 16 }} transition={{ duration: 0.6, ease }}>
+          <Lg k="salesforce" s={22} />
+          <span>{who} updated</span>
+          <b className="hb-score">Lead score 86 · Hot</b>
+        </motion.div>
+      ) : (
+        <motion.div className="hb-bubble" initial={false} animate={{ opacity: t >= sms ? 1 : 0, y: t >= sms ? 0 : 16 }} transition={{ duration: 0.6, ease }}>
+          <small>SMS · now</small>
+          Hi Dana, you are booked for {slot.replace('Booked · ', '')} at {biz}. Reply C to change.
+        </motion.div>
+      )}
+      {desk && (
+        <div className="hb-desk-summary">
+          <span>Call summary</span>
+          <p>{outbound ? 'Consent checked · qualified · estimate booked' : 'New client · personal training · Saturday 10 AM'}</p>
+          <em><i>✓</i> {outbound ? 'Synced to Salesforce' : 'Added to HubSpot'}</em>
+        </div>
+      )}
+    </div>
+  )
+
   return (
     <section ref={ref} className="hb-hero">
       <div className="wv-grid-bg" aria-hidden />
       <div className="wv-wrap hb-in">
         <div className="hb-copy"><HeroCopy {...cp} /></div>
-        <div className="hb-stage hb-voice">
-          <div className="hb-call">
-            <div className="hb-call-top" aria-hidden>
-              <span className="hb-live"><i /> {outbound ? 'Outgoing call' : 'Incoming call'}</span>
-              <span>{outbound ? who : biz}</span>
-              <span className="hb-mono">{mmss(Math.min(t, book))}</span>
-            </div>
-            <div className="hb-av">
-              <span className={`hb-ring ${live ? 'is-live' : ''}`} aria-hidden />
-              <span className={`hb-ring is-2 ${live ? 'is-live' : ''}`} aria-hidden />
-              <div className="hb-av-img">
-                <Image src={persona.img.front} alt={persona.img.alt} fill sizes="36px" preload />
+        <div className={`hb-stage hb-voice${desk ? ' is-desk' : ''}`}>
+          {desk ? (
+            <div className="hb-desk">
+              <div className="hb-desk-bar" aria-hidden>
+                <span className="hb-desk-dots"><i /><i /><i /></span>
+                <span className="hb-desk-url">Voice desk <b>·</b> {outbound ? 'Summit Roofing' : biz}</span>
+                <span className="hb-desk-state"><i /> {outbound ? 'Calling now' : 'Live call'}</span>
               </div>
-              <em><strong>AI assistant</strong> · {outbound ? 'Summit Roofing' : biz}</em>
+              <div className="hb-desk-body">
+                {call}
+                {side}
+              </div>
+              <div className="hb-desk-foot" aria-hidden>
+                <span><i>✓</i> Answered on ring one</span>
+                <span><i>✓</i> Booked + calendar synced</span>
+                <span><i>✓</i> Transcript saved</span>
+              </div>
             </div>
-            <div className={`hb-wave ${live ? 'is-live' : ''} is-${cur?.who}`} aria-hidden>
-              {WAVE.map((h, i) => <span key={i} style={{ ['--i' as string]: i, ['--h' as string]: h }} />)}
-            </div>
-            <div className="hb-lines" role="log" aria-label="Call transcript">
-              <AnimatePresence initial={false}>
-                {L.slice(Math.max(0, shown - 3), shown).map((l, k) => {
-                  const idx = Math.max(0, shown - 3) + k
-                  return (
-                    <motion.p key={idx} className={`hb-line is-${l.who}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 0.45 + 0.275 * k, y: 0 }} transition={reduce ? { duration: 0 } : { duration: 0.5, ease }}>
-                      <b>{l.who === 'agent' ? 'AI' : outbound ? who.split(' ')[0] : 'Caller'}</b> {l.text}
-                    </motion.p>
-                  )
-                })}
-              </AnimatePresence>
-            </div>
-            {demo.audio && <audio ref={au} src={demo.audio} preload="none" onEnded={() => setPlaying(false)} />}
-            <button type="button" className="hb-hear" onClick={toggle} disabled={!demo.audio} aria-pressed={playing}
-              title={!demo.audio && process.env.NODE_ENV !== 'production' ? 'TODO(owner): record call audio and set demo.audio' : undefined}>
-              <span aria-hidden>{playing ? '❚❚' : '▶'}</span> Hear a sample call
-            </button>
-          </div>
-          <div className="hb-side" aria-hidden>
-            <motion.div className="hb-card hb-cal" initial={false} animate={{ opacity: t >= book ? 1 : 0, x: t >= book ? 0 : 60, scale: t >= book ? 1 : 0.94 }} transition={{ duration: 0.7, ease }}>
-              <Lg k="googlecalendar" s={26} />
-              <div><strong>{slot}</strong><small>{outbound ? 'On-site estimate' : biz}</small></div>
-              <span className="hb-tick">✓</span>
-            </motion.div>
-            {outbound ? (
-              <motion.div className="hb-card hb-crm" initial={false} animate={{ opacity: t >= sms ? 1 : 0, y: t >= sms ? 0 : 16 }} transition={{ duration: 0.6, ease }}>
-                <Lg k="hubspot" s={22} />
-                <span>{who} updated</span>
-                <b className="hb-score">Lead score 86 · Hot</b>
-              </motion.div>
-            ) : (
-              <motion.div className="hb-bubble" initial={false} animate={{ opacity: t >= sms ? 1 : 0, y: t >= sms ? 0 : 16 }} transition={{ duration: 0.6, ease }}>
-                <small>SMS · now</small>
-                Hi Dana, you are booked for {slot.replace('Booked · ', '')} at {biz}. Reply C to change.
-              </motion.div>
-            )}
-          </div>
+          ) : (
+            <>
+              {call}
+              {side}
+            </>
+          )}
         </div>
       </div>
     </section>

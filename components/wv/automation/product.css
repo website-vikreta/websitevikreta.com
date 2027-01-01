@@ -17,5 +17,55 @@
 .wv-ax-cs.is-next p{font-size:19px;line-height:1.5;max-width:56ch}
 @media (min-width:960px){.wv-ax-cs dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* rich case study: brand + yellow result card, then numbered story cards (voice + chat pages) */
+.wv-ax-cs.is-rich{gap:24px}
+.wv-ax-cs.is-rich header{display:grid;gap:20px;justify-items:stretch}
+.wv-ax-cs-brand{display:grid;gap:14px;justify-items:start;align-content:start}
+.wv-ax-cs-brand-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wv-ax-cs.is-rich .wv-ax-cs-logo{height:46px;max-width:220px}
+.wv-ax-cs-kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wv-ax-cs-kicker i{font-style:normal;color:var(--ink)}
+.wv-ax-cs.is-rich h3{max-width:18ch}
+.wv-ax-cs.is-rich .wv-ax-ph{margin-top:0}
+.wv-ax-cs-result{display:grid;gap:10px;align-content:start;background:var(--y);border:1px solid var(--line-d);border-radius:24px;padding:24px;color:var(--ink)}
+.wv-ax-cs-result-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.wv-ax-cs-result p{font-size:18px;font-weight:600;line-height:1.5;max-width:42ch}
+.wv-ax-cs-result .wv-link{margin-top:2px;font-weight:700}
+.wv-ax-cs-grid{display:grid;gap:16px}
+.wv-ax-cs-card{display:grid;gap:10px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;min-width:0}
+.wv-ax-cs-n{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.wv-ax-cs-card h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wv-ax-cs-card p{font-size:17px;line-height:1.55;max-width:46ch}
+.wv-ax-cs-flow{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.wv-ax-cs-flow li{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:600;line-height:1.4}
+.wv-ax-cs-flow li span{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--y);font-size:10px;font-weight:800}
+@media (min-width:720px){
+  .wv-ax-cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wv-ax-cs-grid.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:960px){
+  .wv-ax-cs.is-rich header{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:32px;align-items:start}
+  .wv-ax-cs-result{padding:28px}
+  .wv-ax-cs-result p{font-size:20px}
+  .wv-ax-cs-card{padding:28px}
+}
+
 /* related links use the shared numbered cards (RelatedCards / explore.css) */
 .wv-ax-more{margin-top:32px;font-size:17px;line-height:1.5}
+
+/* rich how-it-runs: copy and execution steps beside the call/chat player */
+.wv-ax-how.is-rich{display:grid;gap:32px;align-items:start}
+.wv-ax-how-copy{display:grid;gap:24px;align-content:start;min-width:0}
+.wv-ax-how-lead{font-size:clamp(18px,1.9vw,22px);line-height:1.5;max-width:48ch}
+.wv-ax-how-steps{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.wv-ax-how-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.wv-ax-how-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--y);color:var(--ink);font-family:var(--display);font-size:13px;letter-spacing:.02em}
+.wv-ax-how-steps strong{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.wv-ax-how-steps p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:2px}
+.wv-ax-how-foot{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+.wv-ax-how-demo{min-width:0}
+.wv-ax-how.is-rich .wv-ax-demo{justify-content:stretch}
+@media (min-width:960px){
+  .wv-ax-how.is-rich{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+  .wv-ax-how-copy{position:sticky;top:120px}
+}

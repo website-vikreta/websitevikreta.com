@@ -118,13 +118,13 @@ export default function UgcHero({ branch, product }: { branch: Branch; product?:
               </div>
             ))}
           </div>
-          <div className="wv-hc-float is-bl">
-            <b>{n}</b>
-            <span>Variants this week</span>
+          <div className={`wv-hc-float is-bl${product?.kpi ? ' is-kpi' : ''}`}>
+            <b>{product?.kpi?.value ?? n}</b>
+            <span>{product?.kpi?.label ?? 'Variants this week'}</span>
           </div>
           <div className="wv-hc-float is-tr">
             <Image className="wv-hc-av" src={ira.img.front} alt={ira.img.alt} width={36} height={52} sizes="36px" />
-            <span><strong>AI presenter</strong> cutting variant {n + 1}</span>
+            <span><strong><i className="wv-hc-live" aria-hidden />AI presenter</strong> cutting variant {n + 1}</span>
           </div>
         </div>
       </div>

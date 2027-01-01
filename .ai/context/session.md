@@ -4,18 +4,14 @@
 
 ## Current Task
 <!-- What are we building right now? -->
-Home (`/`) mobile responsiveness, the Applied AI explore cards and the AEO & GEO service page are now committed on `feat/ai-explore-cards` (based on `releases/2026-11` @ `5987b8f`). Pushed for review against `releases/2026-11`. No merge until the PR is reviewed.
-
-Scope: `app/wv.css` for <960px (`/* wv: mobile responsiveness */`), `components/wv/Home.tsx` (`Process()` pinning), and `e2e/specs/marketing/home.spec.ts`. Copy unchanged; >=960px desktop rules untouched.
-- 320/390: header logo, `.wv-link`, hero Upwork badge, quote dots, footer links, CTA meta and Ask-AI pills now get >=44px hit areas; hero spinner moved to `top:32%` so it clears the badge; stats numbers use `clamp(38px,10vw,52px)` with full-width labels; CTA gap is 16px.
-- Section headers: fixed a duplicate `.wv-sec-head` rule that forced the desktop `1fr auto` grid at every width, stacking "What we build" / "Featured projects" one letter per line on phones. Below 960px the head is one column and `.wv-sec-aside` is left-aligned; desktop keeps the two-column right-aligned layout.
-- Process: the same pinned, scroll-driven horizontal flow now runs at 320/390/768 as well as desktop. Below 960px the header is one column, cards are `78vw` (`82vw` image), the section is `400vh` (`350vh` at 720-959px), and the track end gap is 16px so the final image is fully visible; >=960px keeps `300vh`, 380/520px cards and the 48px gap. Reduced motion still gets the vertical stack.
-- 720-959: service rows become a compact text/image grid (row height 576px -> 292px at 768px). Marquee logos capped at 38px globally with `width:auto` (tallest 44px mark used to spill).
-- World-map CTA is hidden on `/` by `HideOnHome`, so there is no home instance to fix. Verified 0 horizontal overflow and 0 visible overlaps at 320/390/768/1024/1440.
-- Verification: `npm run typecheck`, `npm run lint` (0 errors, 35 pre-existing warnings), `npm test` (26/26), `npm run build` (275 static pages) and home e2e (22/22, incl. heading-stacking + mobile process-flow regression tests) all pass. Reduced-motion 390px check: unpinned, grid track, 0 overflow.
-- Still needed: real iOS Safari + Android Chrome device QA (only headless Chromium emulation was available).
-
-AI explore cards: new `components/wv/automation/{ExploreCards,RelatedCards}.tsx` + `explore.css`, adopted on the AI hub, pillars and branch/product closers; pillar pages also get the friction block and yellow band. AEO & GEO: new `AeoHeroArt` + `AeoProcess` on `/services/digital-marketing/aeo-geo`, plus audience cards and the no-shortcuts card. See learning.md entries dated 2026-12-07 and 2026-12-08.
+AI product pages redesign on `feat/ai-voice-product-pages` (committed; ready for PR against `releases/2027-01`). Nineteen product pages use the rich treatment, all gated by the `RICH` set in `page.tsx`: voice (receptionist, outbound), WhatsApp (lead follow-up, appointment reminders), commerce (abandoned cart, shopping assistant), the nine ops pages (CRM, document extraction, AI teammates, offer letter, onboarding, proposal, RFP, invoice, payment reminders), and the four AI Content Ads subpages (SEO blog content, social media content, AI UGC video ads, AI spokesperson videos). Branch pages keep the old blocks; the `/services/ai/ai-content-ads` pillar page was not touched.
+- Hero: framed "Voice desk" for the two call pages; framed "Chat desk" for the four chat pages. The four content/UGC pages use page-specific art: `ContentHero` article for SEO, calendar for social, `UgcHero` ad wall for UGC, and the new `SpokespersonHero` portrait + script/render cards. The nine ops pages keep their existing product-specific branch hero art; shared heroes were not edited so branch pages stay untouched.
+- Client band: rich pages reuse the branch-page hero foot exactly — "Trusted by founders at" plus the full `VelocityMarquee` over `CLIENT_LOGOS`. Other product pages keep the 3-logo `ProofBar`.
+- Case study: yellow result card beside the brand/title, then numbered Problem / What we built / Flow cards (`flow` added to all 19 rich pages).
+- How it runs: copy + four execution steps beside `VoiceCallSim`, `ChatPlayback`, `OpsPlayback` or the UGC `BeforeAfter` slider; unspoken lines stay dimmed, outcome and checklist reveal on completion, replay resets. `OpsPlayback` handles doc, timeline and flow demos with app marks and a run counter; app-less nodes use spark/person/globe marks, never a `?`.
+- The nine ops pages and the four content/UGC pages each have their own `page.shifts` (Before and after) and a page-specific `how.foot`, so sibling products on the same branch no longer share the wrong copy. The content/UGC work stops after Before and after; include/exclude, related, reading, FAQ and CTA stay as they were.
+- CRM detail: HubSpot on the receptionist demo, Salesforce on outbound. Every chat/doc/timeline/flow demo carries page-specific `outcome` / `exec` lines.
+- Verification: `tsc --noEmit`, eslint clean, vitest 26/26. Webpack dev served all four content/UGC pages at 1440 and 390 with 0 horizontal overflow; hero, case, how and shifts screenshots inspected. Local toolchain is permanently pinned to webpack: `dev`/`build` scripts use `--webpack`, `middleware.ts` migrated to `proxy.ts`. Webpack build passed all 283 pages; production `next start` returned 200 and `X-Robots-Tag: noindex, nofollow` for all four pages and the parent. Placeholder case studies still need real results.
 
 ## Locked Decisions
 
@@ -38,6 +34,6 @@ Inner pages (`/services/*`, `/work`, `/about`, `/blog`, `/contact`, ...) use the
 - Real-device responsive QA for home (iOS Safari, Android Chrome).
 
 ## Last Updated
-2026-12-08 — home responsive pass, AI explore cards and AEO & GEO page committed on `feat/ai-explore-cards`; PR pending against `releases/2026-11`. See learning.md's `[Responsive]`, `[Component]` and AEO entries for exact rules.
+2027-01-01 — Four AI Content Ads subpages (SEO blog content, social media content, AI UGC video ads, AI spokesperson videos) moved onto the rich treatment through Before and after; new `SpokespersonHero`; parent pillar untouched. Nine ops pages were already on the same treatment. Committed on `feat/ai-voice-product-pages`; PR pending against `releases/2027-01`.
 
 Previous: 2026-10-30 — Automation & Ops, AI Content Ads and AI Search Visibility pillar hero boards on `feat/automation-ops-pillar` (separate branch, untouched here).

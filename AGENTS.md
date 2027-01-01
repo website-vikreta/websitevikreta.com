@@ -4,8 +4,8 @@ Entry point for every AI session. Canonical, tool-agnostic instructions live in 
 
 ## Commands (run from repo root)
 
-- `npm run dev` — Next.js dev on `http://localhost:3000`. One dev server per project dir; playwright reuses an existing one via `.next/dev/lock`.
-- `npm run build` — `next build`. Verifies static params + OG image tracing (`outputFileTracingIncludes` for `/services/ai/**/opengraph-image*`).
+- `npm run dev` — Next.js dev on `http://localhost:3000`, forced to webpack (`next dev --webpack`). One dev server per project dir; playwright reuses an existing one via `.next/dev/lock`. Do not remove `--webpack` on this machine.
+- `npm run build` — webpack build (`next build --webpack`; Turbopack OOMs here). Verifies static params + OG image tracing (`outputFileTracingIncludes` for `/services/ai/**/opengraph-image*`).
 - `npm run start` — `next start` (production server; not for dev).
 - `npx tsc --noEmit` (`npm run typecheck`) — strict TS, no `any`. Run before handoff.
 - `npx eslint <touched files>` (`npm run lint`) — eslint-config-next; `react-hooks/set-state-in-effect` / `refs` are warnings only. Run before handoff.
@@ -19,8 +19,9 @@ Entry point for every AI session. Canonical, tool-agnostic instructions live in 
 ## Architecture & quirks (verified)
 
 - Next.js 16.2.9 + React 19, `reactCompiler: true` in `next.config.ts`. Breaking changes vs older training data — read `node_modules/next/dist/docs/` before using an unsure API.
+- Local toolchain: webpack only. Turbopack panics with `Zone Allocation failed` / absurd allocations on this 8 GB Windows machine. `npm run dev` and `npm run build` pin `--webpack`; don't switch back unless the machine has more RAM/page file.
 - `trailingSlash: false`, `poweredByHeader: false`, `images.unoptimized: true`.
-- Middleware (`middleware.ts`): sets `X-Robots-Tag: noindex, nofollow` on every host except `www.websitevikreta.com` (includes localhost/stage). It does not 404 routes; it only noindexes.
+- Proxy (`proxy.ts`): sets `X-Robots-Tag: noindex, nofollow` on every host except `www.websitevikreta.com` (includes localhost/stage). It does not 404 routes; it only noindexes.
 - `next.config.ts` redirects (reconcile before touching):
   - `/services` → `/services/ai` (temporary, until the `/services` hub ships — restore its sitemap entry + breadcrumb level then).
   - `/services/ai-automations/:path*` → `/services/ai/:path*` (permanent; renamed 2026-11-10).
