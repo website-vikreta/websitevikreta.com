@@ -41,6 +41,7 @@ export const branch: Branch = {
     kind: 'call',
     title: 'A missed call that became a booking',
     caller: 'New patient · (415) 555-0142',
+    direction: 'inbound',
     lines: [
       { who: 'agent', text: 'Thanks for calling Bright Smile Dental. This is Arjun, an AI assistant. How can I help?' },
       { who: 'caller', text: 'Hi, I need a cleaning, and my tooth hurts a bit.' },
@@ -145,6 +146,7 @@ export const branch: Branch = {
         problem: 'A clinic missed evening calls and lost bookings to voicemail.',
         built: 'The agent answers on the existing number, books into Google Calendar and texts a confirmation.',
         result: 'Sample: every after-hours call answered, with a transcript.',
+        flow: ['Call answered', 'Questions handled', 'Booked into Google Calendar', 'Confirmation texted'],
         placeholder: true,
       },
       reading: ['/blog/business-growth/ai-automation-roi'],
@@ -154,10 +156,20 @@ export const branch: Branch = {
           'An AI receptionist that answers every call, answers questions and books appointments for clinics, gyms, restaurants, home services and agencies.',
         h1: ['AI receptionist', 'for your business'],
         heroSub: 'Your automation picks up on ring one, answers questions and books the visit.',
+        how: {
+          lead: 'One call, end to end: answered, booked, confirmed and logged. No new number, and no one on your team picking up.',
+          steps: [
+            { t: 'Ring one', d: 'Answered with your business name, day or night.' },
+            { t: 'Your answers', d: 'Hours, services and the questions you get every week, from a script you approve.' },
+            { t: 'Booked live', d: 'Checks your real calendar, offers open slots and writes the booking back.' },
+            { t: 'Text and transcript', d: 'The caller gets a text. You get the notes and a summary in your CRM.' },
+          ],
+        },
         demo: {
           kind: 'call',
           title: 'Receptionist call, start to booked',
           caller: 'New client · (212) 555-0188',
+          direction: 'inbound',
           lines: [
             { who: 'agent', text: 'Thanks for calling Peak Fitness. This is Arjun, an AI assistant. How can I help?' },
             { who: 'caller', text: 'Do you do personal training? What are your hours on Saturday?' },
@@ -237,7 +249,8 @@ export const branch: Branch = {
         title: 'Web leads called back in minutes',
         problem: 'Web leads waited hours for a call back, and many went cold.',
         built: 'Your automation calls consented leads within minutes, qualifies them and books a call with a salesperson.',
-        result: 'Sample: first call placed in under 5 minutes.',
+        result: 'Sample: first call placed in under 2 minutes.',
+        flow: ['Form filled', 'Called in minutes', 'Qualified', 'Estimate booked'],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/establishing-human-oversight-automation'],
@@ -247,12 +260,22 @@ export const branch: Branch = {
           'AI calls your new leads within minutes, asks your qualifying questions and books the best ones with your team. Consent-first and logged in your CRM.',
         h1: ['Call every lead', 'within minutes'],
         heroSub: 'Your automation calls new leads within minutes, only those who agreed, and books the call.',
+        how: {
+          lead: 'A lead fills your form. The agent calls while they are still looking at the page, qualifies them and puts the good ones on your calendar.',
+          steps: [
+            { t: 'Lead lands', d: 'A form fill or ad lead triggers the call within minutes, not hours.' },
+            { t: 'Consent check', d: 'Only leads who agreed get called. The agent says it is AI.' },
+            { t: 'Your questions', d: 'Budget, timing and location, asked and scored the way you set.' },
+            { t: 'Booked and synced', d: 'A sales call on the calendar, with every answer in your CRM.' },
+          ],
+        },
         demo: {
           kind: 'call',
           title: 'Lead called two minutes after the form',
           caller: 'Form lead · Priya N. · roofing quote',
+          direction: 'outbound',
           lines: [
-            { who: 'agent', text: 'Hi Priya, this is Arjun, an AI assistant calling for Summit Roofing. You asked for a quote a minute ago. Is now OK?' },
+            { who: 'agent', text: 'Hi Priya, this is Arjun, an AI assistant calling for Summit Roofing. You asked for a quote two minutes ago. Is now OK?' },
             { who: 'caller', text: 'Sure, go ahead.' },
             { who: 'agent', text: 'Is it a repair or a full replacement?' },
             { who: 'caller', text: 'Replacement. We have leaks in two places.' },
