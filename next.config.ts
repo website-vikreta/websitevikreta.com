@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Inline the public Turnstile key into both bundles at build time. Otherwise the
+  // server can read it at runtime while the client bundle was built without it
+  // (e.g. Playwright passes test keys only to `next start`), causing hydration #418.
+  env: {
+    NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY:
+      process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ?? '',
+  },
   poweredByHeader: false,
   trailingSlash: false,
   reactCompiler: true,
