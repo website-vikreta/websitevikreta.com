@@ -137,8 +137,14 @@ export const branch: Branch = {
         client: 'simpli-home',
         title: 'Leads answered in seconds, not hours',
         problem: 'New leads sat unanswered for hours, so many went to a competitor.',
-        built: 'Your automation replies on WhatsApp within seconds, asks three questions and hands warm leads to the team.',
-        result: 'Sample: first reply in under 10 seconds.',
+        built: 'A WhatsApp reply goes out in seconds, asks three qualifying questions and hands warm leads to the team with the full chat.',
+        result: 'Sample: first reply in under 10 seconds, with the booked consult synced to HubSpot.',
+        flow: [
+          'Ad or form lead lands',
+          'AI replies on WhatsApp',
+          'Three questions qualify the lead',
+          'Consult booked and synced to HubSpot',
+        ],
         placeholder: true,
       },
       reading: ['/blog/ai-and-automation/ai-automation-connecting-tools'],
@@ -148,6 +154,15 @@ export const branch: Branch = {
           'Reply to every new lead on WhatsApp or SMS in seconds. AI qualifies them, books the call and syncs to your CRM. Opt-in and template compliant.',
         h1: ['Follow up leads', 'in seconds'],
         heroSub: 'A form fill gets a WhatsApp reply in seconds, then a booked call.',
+        how: {
+          lead: 'A form fill, ad lead or site chat gets a reply in seconds. The AI asks your questions, books the consult and sends the full chat to your CRM.',
+          steps: [
+            { t: 'The lead lands', d: 'A form, Meta or Google ad, or website chat sends the lead in with opt-in attached.' },
+            { t: 'The AI replies', d: 'WhatsApp or SMS goes out at once, in your tone, with the first qualifying question.' },
+            { t: 'It qualifies and books', d: 'The AI asks what makes a lead good, then offers the next open calendar slots.' },
+            { t: 'Your team gets the warm lead', d: 'The booking, answers and full chat land in HubSpot or your CRM.' },
+          ],
+        },
         demo: {
           kind: 'chat',
           channel: 'whatsapp',
@@ -162,6 +177,8 @@ export const branch: Branch = {
             { from: 'user', text: 'Tuesday works.' },
             { from: 'arjun', text: 'Booked for Tue 5 PM. See you then.', attachment: { kind: 'card', label: 'Whitening consult · Tue 5:00 PM', meta: 'Synced to HubSpot' } },
           ],
+          outcome: 'Consult booked · Tue 5:00 PM · synced to HubSpot',
+          exec: ['Replied in seconds', 'Qualified the lead', 'Booked + synced to HubSpot'],
         },
         steps: [
           { title: 'Connect lead sources', body: 'Forms, Meta and Google ads, and your site send each lead to the agent the moment it lands.' },
@@ -228,7 +245,13 @@ export const branch: Branch = {
         title: 'Fewer no-shows from reminders',
         problem: 'No-shows left a clinic with empty slots every week.',
         built: 'Approved reminder templates go out the day before, with a one-tap reschedule.',
-        result: 'Sample: fewer no-shows, with rescheduling handled by text.',
+        result: 'Sample: reminders go out on time and reschedules update the calendar without a call.',
+        flow: [
+          'Booking lands in the calendar',
+          'Reminder goes out the day before',
+          'Customer replies to reschedule',
+          'New slot confirmed, old slot offered to waitlist',
+        ],
         placeholder: true,
       },
       reading: ['/blog/business-growth/ai-automation-roi'],
@@ -238,6 +261,15 @@ export const branch: Branch = {
           'Automate appointment reminders by SMS and WhatsApp. Confirm, reschedule and fill canceled slots for clinics, gyms, salons and home services.',
         h1: ['Fewer no-shows', 'on autopilot'],
         heroSub: 'Reminders go out the day before. Replies reschedule the slot automatically.',
+        how: {
+          lead: 'Every booking gets a reminder at the times you set. The customer confirms, reschedules or cancels with one reply, and the calendar updates itself.',
+          steps: [
+            { t: 'The booking lands', d: 'Your calendar or booking tool sends the appointment and contact details in.' },
+            { t: 'The reminder goes out', d: 'An approved SMS or WhatsApp template lands 48 hours and 2 hours before.' },
+            { t: 'One reply handles it', d: 'The customer confirms, moves or cancels the visit without calling the front desk.' },
+            { t: 'The gap gets filled', d: 'A moved or canceled slot is offered to your waitlist, and the calendar stays in sync.' },
+          ],
+        },
         demo: {
           kind: 'chat',
           channel: 'sms',
@@ -249,6 +281,8 @@ export const branch: Branch = {
             { from: 'user', text: 'Fri 9:30' },
             { from: 'arjun', text: 'Done. You are booked for Fri 9:30 AM. Reply STOP to opt out of texts.', attachment: { kind: 'card', label: 'Rescheduled · Fri 9:30 AM', meta: 'Thu 4:00 PM slot offered to waitlist' } },
           ],
+          outcome: 'Rescheduled to Fri 9:30 AM · old slot offered to waitlist',
+          exec: ['Reminder sent', 'Reschedule handled', 'Waitlist notified'],
         },
         steps: [
           { title: 'Connect your calendar', body: 'Your automation reads bookings from Google Calendar, Calendly or your booking tool.' },
